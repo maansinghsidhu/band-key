@@ -46,6 +46,7 @@ import com.northfield.bandkey.domain.SchematicSpec
 import com.northfield.bandkey.domain.SubelementMastery
 import com.northfield.bandkey.ui.ExamDrillState
 import com.northfield.bandkey.ui.components.SchematicDiagramCanvas
+import com.northfield.bandkey.ui.theme.LightOnSurface
 import com.northfield.bandkey.ui.theme.TacticalAmber
 import com.northfield.bandkey.ui.theme.TacticalEmerald
 
@@ -162,6 +163,7 @@ fun ExamDrillScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuestionActiveSection(
     examState: ExamDrillState,
@@ -177,10 +179,10 @@ private fun QuestionActiveSection(
     val total = examState.questions.size.coerceAtLeast(1)
     val progress = (examState.currentIndex + 1).toFloat() / total.toFloat()
 
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
             text = stringResource(R.string.exam_question_counter, examState.currentIndex + 1, total),
@@ -283,7 +285,7 @@ private fun QuestionActiveSection(
                             text = letters.getOrElse(idx) { "?" },
                             style = MaterialTheme.typography.labelLarge,
                             color = if (isSelected) {
-                                MaterialTheme.colorScheme.onSurface
+                                LightOnSurface
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },

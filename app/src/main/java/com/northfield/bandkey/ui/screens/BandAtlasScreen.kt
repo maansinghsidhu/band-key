@@ -204,6 +204,9 @@ fun BandAtlasScreen(
                                     String.format(Locale.US, "%.3f", band.endMHz),
                                 ),
                                 style = MaterialTheme.typography.labelLarge,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 8.dp),
                             )
                             Surface(
                                 color = MaterialTheme.colorScheme.secondaryContainer,

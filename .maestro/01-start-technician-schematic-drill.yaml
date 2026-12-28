@@ -1,0 +1,32 @@
+appId: com.northfield.bandkey
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "tab_exam"
+- tapOn:
+    id: "chip_class_technician"
+- tapOn:
+    id: "mode_schematic"
+- assertVisible:
+    id: "canvas_question_schematic"
+- tapOn:
+    id: "btn_inspect_schematic"
+- assertVisible:
+    id: "sheet_schematic_inspector"
+- tapOn:
+    id: "schematic_node_1"
+- takeScreenshot: "01-schematic-inspector"
+- tapOn:
+    id: "btn_close_schematic_sheet"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 35%"
+- tapOn:
+    id: "choice_1"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- assertVisible:
+    id: "card_answer_feedback"
+- takeScreenshot: "01-technician-schematic-drill"

@@ -36,6 +36,7 @@ class BandKeyUiTest {
                     uiState = state,
                     viewModel = viewModel,
                     onTriggerQotdNotification = {},
+                    onToggleDailyQotd = {},
                     onSharePlainText = {},
                     onExportCsv = {},
                     onExportJson = {},

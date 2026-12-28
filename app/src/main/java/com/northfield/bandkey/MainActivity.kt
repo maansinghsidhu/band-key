@@ -123,6 +123,15 @@ class MainActivity : ComponentActivity() {
                             viewModel.showStatus(getString(R.string.log_qotd_permission_needed))
                         }
                     },
+                    onToggleDailyQotd = { enabled ->
+                        viewModel.setDailyQotdEnabled(enabled)
+                        if (enabled &&
+                            !DailyQuizNotificationManager.hasPostPermission(this@MainActivity) &&
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        ) {
+                            notificationPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                    },
                     onSharePlainText = {
                         val text = viewModel.buildPlainTextSummary()
                         val sendIntent = Intent(Intent.ACTION_SEND).apply {
