@@ -1,0 +1,1 @@
+Prima versione v1.0.0 di BandKey: esercitazioni d'esame FCC offline, ispettore di schemi vettoriali, righello spettrale delle bande, calcolatore dipoli e ROS, notifiche quiz giornaliere.

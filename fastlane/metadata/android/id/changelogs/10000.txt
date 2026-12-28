@@ -1,0 +1,1 @@
+Rilis awal v1.0.0 BandKey: latihan ujian FCC Technician, General & Extra offline, inspektur skematik vektor interaktif, penggaris spektrum rencana band 160m-70cm, kalkulator SWR dipol & koaks, serta tindakan notifikasi Pertanyaan Harian.

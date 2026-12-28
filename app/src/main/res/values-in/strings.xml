@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">Panduan Lapangan RF Taktis &amp; Ujian FCC</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">Ujian</string>
+    <string name="nav_band_atlas">Band</string>
+    <string name="nav_antenna_lab">Dipol</string>
+    <string name="nav_field_log">Log</string>
+    <string name="action_settings">Pengaturan</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_free_badge">GRATIS</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_share">Bagikan</string>
+
+    <!-- License Classes -->
+    <string name="class_all">Semua Kelas</string>
+    <string name="class_technician">Teknisi</string>
+    <string name="class_general">Umum</string>
+    <string name="class_extra">Ekstra</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">Latihan Kumpulan Soal FCC</string>
+    <string name="exam_mode_full_drill">Latihan Leitner</string>
+    <string name="exam_mode_schematic_only">Skematik</string>
+    <string name="exam_mode_weak_topics">Topik Lemah</string>
+    <string name="exam_question_counter">Soal %1$d dari %2$d</string>
+    <string name="exam_subelement_badge">%1$s · Kotak %2$d</string>
+    <string name="exam_inspect_schematic">Periksa Skematik</string>
+    <string name="exam_correct_feedback">Benar — %1$s</string>
+    <string name="exam_incorrect_feedback">Salah — Jawaban yang benar adalah %1$s</string>
+    <string name="exam_next_question">Soal Berikutnya</string>
+    <string name="exam_finish_session">Selesai Latihan</string>
+    <string name="exam_restart_session">Latihan Baru</string>
+    <string name="exam_ai_tutor_button">Tanya Tutor RF Gemini</string>
+    <string name="exam_ai_tutor_pro_button">Buka Kunci Tutor RF AI (Pro)</string>
+    <string name="exam_ai_tutor_loading">Menganalisis sirkuit &amp; matematika propagasi…</string>
+    <string name="exam_session_complete_title">Latihan Selesai</string>
+    <string name="exam_session_score_summary">%1$d / %2$d benar (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">Ambang Kelulusan FCC Terpenuhi (74%+)</string>
+    <string name="exam_session_review_needed" formatted="false">Terus Latih Subelemen di Bawah 74%</string>
+    <string name="exam_empty_weak_title">Belum Ada Subelemen Lemah</string>
+    <string name="exam_empty_weak_body">Jawab pertanyaan dalam Latihan Leitner terlebih dahulu untuk mengidentifikasi subelemen yang perlu ditinjau.</string>
+    <string name="exam_start_leitner_cta">Mulai Latihan Leitner</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">Inspektur Skematik</string>
+    <string name="schematic_sheet_subtitle">Ketuk node sirkuit di bawah untuk memeriksa peran RF dan perilaku reaktansi.</string>
+    <string name="schematic_node_role_header">Peran Komponen</string>
+    <string name="schematic_interactive_hint">Diagram Vektor Interaktif</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">Atlas Rencana Band ITU / ARRL</string>
+    <string name="bands_search_hint">Cari band atau MHz (mis. 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">Semua Mode</string>
+    <string name="bands_filter_mode_cw">CW</string>
+    <string name="bands_filter_mode_data">Data/FT8</string>
+    <string name="bands_filter_mode_ssb">SSB</string>
+    <string name="bands_filter_mode_fm">FM/Rpt</string>
+    <string name="bands_ruler_label">Penggaris Spektrum (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">Panggilan: %1$s MHz</string>
+    <string name="bands_power_limit">Daya Maks: %1$d W PEP</string>
+    <string name="bands_empty_title">Tidak Ada Alokasi yang Cocok</string>
+    <string name="bands_empty_body">Hapus filter mode atau pencarian frekuensi Anda untuk melihat semua band amatir.</string>
+    <string name="bands_clear_filters">Atur Ulang Filter</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">Laboratorium Dipol &amp; Saluran Umpan</string>
+    <string name="antenna_type_dipole">Dipol Setengah Gelombang</string>
+    <string name="antenna_type_vertical">Vertikal Seperempat Gelombang</string>
+    <string name="antenna_freq_label">Frekuensi Resonan (MHz)</string>
+    <string name="antenna_feedline_ft_label">Panjang Saluran Umpan (ft)</string>
+    <string name="antenna_swr_label">Target SWR (1.0 – 10.0)</string>
+    <string name="antenna_coax_label">Jenis Saluran Umpan</string>
+    <string name="antenna_total_length_ft">Total Panjang: %1$s ft</string>
+    <string name="antenna_each_leg_ft">Setiap Kaki: %1$s ft (%2$s m)</string>
+    <string name="antenna_wavelength_m">Ruang-Bebas λ: %1$s m</string>
+    <string name="antenna_coax_loss_db">Total Rugi: %1$s dB</string>
+    <string name="antenna_erp_percent">Daya di Titik Umpan: %1$s%%</string>
+    <string name="antenna_stub_ft">Stub Koaks Seperempat Gelombang: %1$s ft</string>
+    <string name="antenna_save_preset">Simpan Prasetel Lapangan</string>
+    <string name="antenna_preset_name_hint">Label prasetel (mis. Dipol POTA 20m)</string>
+    <string name="antenna_saved_presets_title">Prasetel Kit Lapangan Tersimpan</string>
+    <string name="antenna_presets_empty">Belum ada prasetel dipol tersimpan. Setel frekuensi di atas dan simpan untuk penggunaan lapangan.</string>
+    <string name="antenna_invalid_input">Masukkan frekuensi valid (1.8–450 MHz), panjang, dan SWR.</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">Kesiapan Subelemen &amp; Log</string>
+    <string name="log_total_attempts">Sesi: %1$d</string>
+    <string name="log_average_score">Skor Rata-rata: %1$d%%</string>
+    <string name="log_qotd_streak">Rentetan QOTD: %1$d</string>
+    <string name="log_weakest_section">Subelemen Terlemah</string>
+    <string name="log_recent_sessions">Sesi Latihan Terbaru</string>
+    <string name="log_export_csv">Ekspor CSV</string>
+    <string name="log_export_json">Cadangan JSON</string>
+    <string name="log_export_pdf">Diagnostik PDF (Pro)</string>
+    <string name="log_import_json">Pulihkan JSON</string>
+    <string name="log_share_summary">Bagikan Rincian</string>
+    <string name="log_empty_history">Selesaikan sesi latihan untuk melacak penguasaan subelemen dan riwayat skor.</string>
+    <string name="log_qotd_trigger_btn">Kirim Notifikasi Kuis Harian</string>
+    <string name="log_qotd_posted">Kuis Pertanyaan Harian FCC diposting ke notifikasi.</string>
+    <string name="log_qotd_permission_needed">Izinkan notifikasi di pengaturan sistem untuk menerima tindakan Kuis Harian.</string>
+    <string name="log_import_success">Memulihkan %1$d catatan studi dari JSON.</string>
+    <string name="log_import_failed">File cadangan tidak valid atau melebihi batas keamanan 512 KB.</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">Pertanyaan Harian FCC</string>
+    <string name="qotd_channel_desc">Kuis Pertanyaan Harian interaktif dengan tindakan jawaban inline A/B/C/D.</string>
+    <string name="qotd_notification_title">Kuis Harian FCC BandKey · %1$s</string>
+    <string name="qotd_result_correct">Benar! Rentetan: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">Jawabannya adalah %1$s · %2$s</string>
+    <string name="qotd_open_app">Buka BandKey</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">Tutor Konsep RF Gemini 2.5</string>
+    <string name="ai_tutor_live_badge">Gemini 2.5 Flash Langsung</string>
+    <string name="ai_tutor_offline_badge">Ringkasan Lapangan Offline</string>
+    <string name="ai_tutor_analogy_label">Analogi Lapangan</string>
+    <string name="ai_tutor_math_label">Matematika RF Langkah demi Langkah</string>
+    <string name="ai_tutor_takeaway_label">Poin Penting Ujian</string>
+    <string name="ai_tutor_mnemonic_label">Jembatan Keledai</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">Meja Kerja BandKey Pro</string>
+    <string name="pro_subtitle">Buka Kunci Tutor Skematik RF Gemini 2.5, paket diagnostik PDF, latihan topik lemah kustom, dan sinkronisasi awan terenkripsi lintas perangkat.</string>
+    <string name="pro_feature_ai">Tutor RF &amp; skematik terstruktur Gemini 2.5 Flash</string>
+    <string name="pro_feature_pdf">Paket diagnostik PDF cetak &amp; lembar pembuatan dipol</string>
+    <string name="pro_feature_sync">Sinkronisasi awan lintas perangkat (Otentikasi + Cloud Firestore)</string>
+    <string name="pro_feature_drills">Generator latihan topik lemah kustom &amp; prasetel kit lapangan</string>
+    <string name="pro_plan_monthly">Bulanan · $3.99/bln</string>
+    <string name="pro_plan_yearly">Tahunan · $24.99/thn</string>
+    <string name="pro_plan_best_value">NILAI TERBAIK</string>
+    <string name="pro_plan_lifetime">Seumur Hidup · $44.99</string>
+    <string name="pro_restore_purchases">Pulihkan Pembelian</string>
+    <string name="pro_active_status">BandKey Pro Aktif</string>
+    <string name="pro_pending_status">Pembelian tertunda konfirmasi Play Store…</string>
+    <string name="pro_billing_unavailable">Penagihan Play tidak tersedia offline. Gunakan mode Pratinjau di bawah untuk pengujian.</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Pengaturan Konsol Lapangan</string>
+    <string name="settings_appearance_section">Tampilan &amp; Aksesibilitas</string>
+    <string name="settings_theme_system">Tema Sistem</string>
+    <string name="settings_theme_light">Terang (Kertas Lapangan)</string>
+    <string name="settings_theme_dark">Gelap (Sasis Bangku)</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_daily_qotd">Notifikasi Pertanyaan Harian</string>
+    <string name="settings_cloud_section">Sinkronisasi Awan Opsional</string>
+    <string name="settings_cloud_desc">Masuk secara opsional dengan Google untuk menyinkronkan progres ujian dan pembuatan antena antar perangkat.</string>
+    <string name="settings_google_signin">Masuk dengan Google</string>
+    <string name="settings_signout">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Sekarang</string>
+    <string name="settings_sync_signed_in">Masuk sebagai %1$s</string>
+    <string name="settings_sync_offline_mode">Mode Lokal Offline (Tanpa Paksaan Masuk)</string>
+    <string name="settings_sync_status_ok">Sinkronisasi awan selesai</string>
+    <string name="settings_pro_preview_title">Pratinjau Uji / Debug Pro</string>
+    <string name="settings_pro_preview_desc">Alihkan tingkat Pro secara lokal untuk menguji Tutor AI, ekspor PDF, dan latihan topik lemah tanpa Penagihan Play.</string>
+    <string name="settings_upgrade_pro">Tingkatkan ke BandKey Pro</string>
+</resources>

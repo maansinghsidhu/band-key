@@ -1,0 +1,16 @@
+Kuasai ujian lisensi radio amatir FCC Technician, General, dan Extra di mana saja — bahkan secara offline di lapangan. BandKey memadukan latihan ujian NCVEC offline dengan skema sirkuit vektor interaktif, penggaris spektrum rencana band 160m–70cm, serta laboratorium dipol & rugi koaks langsung.
+
+FITUR GRATIS UTAMA (100% OFFLINE, TANPA IKLAN, TANPA TEMBOK MASUK)
+• Latihan Soal Technician, General & Extra: Pembobotan subelemen lemah Leitner adaptif menampilkan topik yang memerlukan latihan.
+• Inspektur Skematik Vektor Interaktif: Ketuk komponen di dalam filter RLC, tuner Pi-match, tahap emitor-bersama NPN, jembatan dioda, filter lolos-bawah, dan coupler SWR terarah.
+• Penggaris Spektrum Rencana Band ITU / ARRL: Geser melintasi 160m hingga 70cm, filter berdasarkan kelas lisensi atau mode operasi (CW, FT8/Data, SSB, FM), dan periksa frekuensi panggilan serta batas daya PEP.
+• Lab Dipol Setengah Gelombang & Rugi Koaks: Hitung panjang kaki dipol 468/f_MHz, vertikal seperempat gelombang, stub faktor-kecepatan koaks, dan ERP ketidakcocokan SWR di atas RG-58, RG-8X, RG-213, LMR-400, dan jalur tangga 450-ohm.
+• Notifikasi Pertanyaan Harian FCC: Jawab A, B, C, atau D langsung di dalam tindakan notifikasi Android untuk membangun rentetan studi harian Anda.
+• Cadangan Portabel: Ekspor rincian teks biasa, spreadsheet CSV, dan cadangan studi JSON kapan saja.
+
+MEJA KERJA BANDKEY PRO (PENINGKATAN OPSIONAL)
+• Tutor Konsep RF Gemini 2.5 Flash: Matematika ohm/desibel langkah demi langkah, analogi lapangan intuitif, dan jembatan keledai untuk pertanyaan sirkuit & propagasi yang terlewat.
+• Paket Diagnostik PDF yang Dapat Dicetak: Ekspor kesiapan ujian dan lembar pembuatan dipol untuk dibagikan atau dicetak.
+• Latihan Topik Lemah Kustom & Sinkronisasi Awan: Fokus khusus pada subelemen di bawah 74% dan sinkronkan kemajuan antar perangkat melalui Masuk dengan Google opsional.
+
+Dibangun oleh Northfield Software LTD tanpa iklan dan tanpa SDK pelacakan.

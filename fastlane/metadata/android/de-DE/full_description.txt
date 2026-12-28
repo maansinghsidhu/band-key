@@ -1,0 +1,15 @@
+Meistere deine Amateurfunkprüfungen (Technician, General, Extra) überall — auch offline im Feld. BandKey kombiniert Offline-Prüfungstrainings mit interaktiven Vektorschaltplänen, einem 160m–70cm Band-Plan-Spektrumslineal und einem Live-Dipol- &amp; Koax-Labor.
+
+HAUPTMERKMALE (100% OFFLINE, KEINE WERBUNG, KEIN ZWANGSLOGIN)
+• Prüfungstrainings: Adaptives Leitner-System gewichtet schwache Themen.
+• Interaktiver Schaltplan-Prüfer: Komponenten in RLC-Filtern, Pi-Match-Tunern und SWR-Kopplern antippen.
+• ITU / ARRL Band-Plan-Spektrumslineal: Durch 160m bis 70cm scrollen und nach Klasse oder Modus filtern.
+• Dipol- &amp; Koax-Labor: Halbwellen-Dipol-Längen, Koax-Dämpfung und SWR-Fehlanpassung berechnen.
+• Tägliche FCC-Frage per Benachrichtigung: Direkt in der Benachrichtigungsleiste antworten.
+
+BANDKEY PRO
+• Gemini 2.5 Flash HF-Konzept-Tutor &amp; Schritt-für-Schritt-Mathe.
+• Druckbare PDF-Diagnosepakete.
+• Optionaler Cloud-Sync &amp; benutzerdefinierte Schwachstellentrainings.
+
+Entwickelt von Northfield Software LTD. Ohne Werbung und ohne Tracking.

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">Taktiksel RF Saha El Kitabı &amp; FCC Sınavı</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">Sınav</string>
+    <string name="nav_band_atlas">Bantlar</string>
+    <string name="nav_antenna_lab">Dipol</string>
+    <string name="nav_field_log">Kayıt</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_free_badge">ÜCRETSİZ</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_retry">Yeniden Dene</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_share">Paylaş</string>
+
+    <!-- License Classes -->
+    <string name="class_all">Tüm Sınıflar</string>
+    <string name="class_technician">Technician</string>
+    <string name="class_general">General</string>
+    <string name="class_extra">Extra</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">FCC Soru Bankası Çalışması</string>
+    <string name="exam_mode_full_drill">Leitner Çalışması</string>
+    <string name="exam_mode_schematic_only">Şemalar</string>
+    <string name="exam_mode_weak_topics">Zayıf Konular</string>
+    <string name="exam_question_counter">Soru %1$d / %2$d</string>
+    <string name="exam_subelement_badge">%1$s · Kutu %2$d</string>
+    <string name="exam_inspect_schematic">Şemayı İncele</string>
+    <string name="exam_correct_feedback">Doğru — %1$s</string>
+    <string name="exam_incorrect_feedback">Yanlış — Doğru cevap %1$s</string>
+    <string name="exam_next_question">Sonraki Soru</string>
+    <string name="exam_finish_session">Çalışmayı Bitir</string>
+    <string name="exam_restart_session">Yeni Çalışma</string>
+    <string name="exam_ai_tutor_button">Gemini RF Eğitmenine Sor</string>
+    <string name="exam_ai_tutor_pro_button">Yapay Zeka RF Eğitmenini Aç (Pro)</string>
+    <string name="exam_ai_tutor_loading">Devre &amp; yayılım matematiği analiz ediliyor…</string>
+    <string name="exam_session_complete_title">Çalışma Tamamlandı</string>
+    <string name="exam_session_score_summary">%1$d / %2$d doğru (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">FCC Geçme Eşiti Sağlandı (%74+)</string>
+    <string name="exam_session_review_needed" formatted="false">%74 altındaki alt unsurları çalışmaya devam edin</string>
+    <string name="exam_empty_weak_title">Henüz Zayıf Alt Unsur Yok</string>
+    <string name="exam_empty_weak_body">Geliştirilecek alanları belirlemek için önce Leitner çalışmasında soruları yanıtlayın.</string>
+    <string name="exam_start_leitner_cta">Leitner Çalışmasını Başlat</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">Şema Denetleyicisi</string>
+    <string name="schematic_sheet_subtitle">RF rolünü ve reaktans davranışını incelemek için bir devre düğümüne dokunun.</string>
+    <string name="schematic_node_role_header">Bileşen Rolü</string>
+    <string name="schematic_interactive_hint">İnteraktif Vektör Diyagramı</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">ITU / ARRL Bant Planı Atlası</string>
+    <string name="bands_search_hint">Bant veya MHz ara (örn. 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">Tüm Modlar</string>
+    <string name="bands_filter_mode_cw">CW</string>
+    <string name="bands_filter_mode_data">Veri/FT8</string>
+    <string name="bands_filter_mode_ssb">SSB</string>
+    <string name="bands_filter_mode_fm">FM/Rpt</string>
+    <string name="bands_ruler_label">Spektrum Cetveli (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">Çağrı: %1$s MHz</string>
+    <string name="bands_power_limit">Maks Güç: %1$d W PEP</string>
+    <string name="bands_empty_title">Eşleşen Tahsis Bulunamadı</string>
+    <string name="bands_empty_body">Tüm amatör bantlarını görüntülemek için mod filtrenizi veya frekans aramanızı temizleyin.</string>
+    <string name="bands_clear_filters">Filtreleri Sıfırla</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">Dipol &amp; Besleme Hattı Laboratuvarı</string>
+    <string name="antenna_type_dipole">Yarım Dalga Dipol</string>
+    <string name="antenna_type_vertical">Çeyrek Dalga Dikey</string>
+    <string name="antenna_freq_label">Rezonans Frekansı (MHz)</string>
+    <string name="antenna_feedline_ft_label">Hat Uzunluğu (ft)</string>
+    <string name="antenna_swr_label">Hedef SWR (1.0 – 10.0)</string>
+    <string name="antenna_coax_label">Hat Tipi</string>
+    <string name="antenna_total_length_ft">Toplam Uzunluk: %1$s ft</string>
+    <string name="antenna_each_leg_ft">Her Kol: %1$s ft (%2$s m)</string>
+    <string name="antenna_wavelength_m">Serbest Alan λ: %1$s m</string>
+    <string name="antenna_coax_loss_db">Toplam Kayıp: %1$s dB</string>
+    <string name="antenna_erp_percent">Besleme Noktası Gücü: %1$s%%</string>
+    <string name="antenna_stub_ft">Çeyrek Dalga Koaksiyel Stub: %1$s ft</string>
+    <string name="antenna_save_preset">Saha Önayarını Kaydet</string>
+    <string name="antenna_preset_name_hint">Önayar etiketi (örn. 20m POTA Dipol)</string>
+    <string name="antenna_saved_presets_title">Kaydedilmiş Saha Kiti Önayarları</string>
+    <string name="antenna_presets_empty">Henüz kaydedilmiş dipol önayarı yok. Yukarıda frekans ayarlayın ve saha kullanımı için kaydedin.</string>
+    <string name="antenna_invalid_input">Geçerli frekans (1.8–450 MHz), uzunluk ve SWR girin.</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">Alt Unsur Hazırlığı &amp; Kayıt</string>
+    <string name="log_total_attempts">Oturumlar: %1$d</string>
+    <string name="log_average_score">Ort Puan: %1$d%%</string>
+    <string name="log_qotd_streak">Günlük Seri: %1$d</string>
+    <string name="log_weakest_section">En Zayıf Alt Unsurlar</string>
+    <string name="log_recent_sessions">Son Deneme Oturumları</string>
+    <string name="log_export_csv">CSV Dışa Aktar</string>
+    <string name="log_export_json">JSON Yedekle</string>
+    <string name="log_export_pdf">PDF Tanılama (Pro)</string>
+    <string name="log_import_json">JSON Geri Yükle</string>
+    <string name="log_share_summary">Dökümü Paylaş</string>
+    <string name="log_empty_history">Alt unsur hakimiyetini takip etmek için bir çalışma oturumu tamamlayın.</string>
+    <string name="log_qotd_trigger_btn">Günlük Sınav Bildirimi Gönder</string>
+    <string name="log_qotd_posted">Günlük FCC Günü Soru Bildirimi yayınlandı.</string>
+    <string name="log_qotd_permission_needed">Günlük sınav eylemlerini almak için sistem ayarlarından bildirimlere izin verin.</string>
+    <string name="log_import_success">JSON\'dan %1$d çalışma kaydı geri yüklendi.</string>
+    <string name="log_import_failed">Yedek dosyası geçersiz veya 512 KB güvenlik sınırını aşıyor.</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">Günlük FCC Soru Bildirimi</string>
+    <string name="qotd_channel_desc">Satır içi A/B/C/D cevap eylemleri içeren interaktif Günün Sorusu sınavı.</string>
+    <string name="qotd_notification_title">BandKey Günlük FCC Sınavı · %1$s</string>
+    <string name="qotd_result_correct">Doğru! Seri: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">Cevap %1$s idi · %2$s</string>
+    <string name="qotd_open_app">BandKey\'i Aç</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">Gemini 2.5 RF Konsept Eğitmeni</string>
+    <string name="ai_tutor_live_badge">Canlı Gemini 2.5 Flash</string>
+    <string name="ai_tutor_offline_badge">Çevrimdışı Saha Bilgisi</string>
+    <string name="ai_tutor_analogy_label">Saha Analojisi</string>
+    <string name="ai_tutor_math_label">Adım Adım RF Matematiği</string>
+    <string name="ai_tutor_takeaway_label">Sınav Ana Çıkarımı</string>
+    <string name="ai_tutor_mnemonic_label">Hafıza Kancası</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">BandKey Pro Çalışma Tezgahı</string>
+    <string name="pro_subtitle">Gemini 2.5 RF şema eğitmeni, PDF tanılama paketleri, özel zayıf konu çalışmaları ve bulut senkronizasyonunu açın.</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash yapılandırılmış RF &amp; şema eğitmeni</string>
+    <string name="pro_feature_pdf">Yazdırılabilir PDF tanılama paketi &amp; dipol yapım sayfası</string>
+    <string name="pro_feature_sync">Çoklu cihaz bulut senkronizasyonu (Auth + Cloud Firestore)</string>
+    <string name="pro_feature_drills">Özel zayıf konu soru üreticisi &amp; saha kiti önayarları</string>
+    <string name="pro_plan_monthly">Aylık · 3,99 $/ay</string>
+    <string name="pro_plan_yearly">Yıllık · 24,99 $/yıl</string>
+    <string name="pro_plan_best_value">EN İYİ DEĞER</string>
+    <string name="pro_plan_lifetime">Ömür Boyu · 44,99 $</string>
+    <string name="pro_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="pro_active_status">BandKey Pro Etkin</string>
+    <string name="pro_pending_status">Satın alma Play Store onayı bekliyor…</string>
+    <string name="pro_billing_unavailable">Play Billing çevrimdışı kullanılamıyor. Test etmek için aşağıdaki Önizleme modunu kullanın.</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Saha Konsolu Ayarları</string>
+    <string name="settings_appearance_section">Görünüm &amp; Erişilebilirlik</string>
+    <string name="settings_theme_system">Sistem Teması</string>
+    <string name="settings_theme_light">Açık (Saha Kağıdı)</string>
+    <string name="settings_theme_dark">Koyu (Şasi)</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_daily_qotd">Günlük Soru Bildirimi</string>
+    <string name="settings_cloud_section">İsteğe Bağlı Bulut Senkronizasyonu</string>
+    <string name="settings_cloud_desc">Sınav ilerlemenizi ve anten tasarımlarınızı cihazlar arasında senkronize etmek için isteğe bağlı olarak Google ile oturum açın.</string>
+    <string name="settings_google_signin">Google ile Oturum Aç</string>
+    <string name="settings_signout">Oturumu Kapat</string>
+    <string name="settings_sync_now">Şimdi Senkronize Et</string>
+    <string name="settings_sync_signed_in">%1$s olarak oturum açıldı</string>
+    <string name="settings_sync_offline_mode">Çevrimdışı Yerel Mod (Zorunlu Giriş Yok)</string>
+    <string name="settings_sync_status_ok">Bulut senkronizasyonu tamamlandı</string>
+    <string name="settings_pro_preview_title">Pro Önizlemesini Test Et / Hata Ayıkla</string>
+    <string name="settings_pro_preview_desc">Play Billing olmadan AI Eğitmeni, PDF dışa aktarma ve zayıf konu çalışmalarını test etmek için Pro katmanını yerel olarak açın.</string>
+    <string name="settings_upgrade_pro">BandKey Pro\'ya Yükselt</string>
+</resources>

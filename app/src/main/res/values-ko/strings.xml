@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">전술 RF 필드 매뉴얼 &amp; FCC 시험</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">시험</string>
+    <string name="nav_band_atlas">밴드</string>
+    <string name="nav_antenna_lab">다이폴</string>
+    <string name="nav_field_log">기록</string>
+    <string name="action_settings">설정</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_free_badge">무료</string>
+    <string name="action_close">닫기</string>
+    <string name="action_retry">재시도</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_save">저장</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_share">공유</string>
+
+    <!-- License Classes -->
+    <string name="class_all">모든 등급</string>
+    <string name="class_technician">테크니션</string>
+    <string name="class_general">제너럴</string>
+    <string name="class_extra">엑스트라</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">FCC 문제 풀이 훈련</string>
+    <string name="exam_mode_full_drill">라이트너 훈련</string>
+    <string name="exam_mode_schematic_only">회로도</string>
+    <string name="exam_mode_weak_topics">취약 주제</string>
+    <string name="exam_question_counter">문제 %1$d / %2$d</string>
+    <string name="exam_subelement_badge">%1$s · 박스 %2$d</string>
+    <string name="exam_inspect_schematic">회로도 검사</string>
+    <string name="exam_correct_feedback">정답 — %1$s</string>
+    <string name="exam_incorrect_feedback">오답 — 정답은 %1$s 입니다</string>
+    <string name="exam_next_question">다음 문제</string>
+    <string name="exam_finish_session">훈련 종료</string>
+    <string name="exam_restart_session">새 훈련</string>
+    <string name="exam_ai_tutor_button">Gemini RF 튜터에게 질문</string>
+    <string name="exam_ai_tutor_pro_button">AI RF 튜터 잠금 해제 (Pro)</string>
+    <string name="exam_ai_tutor_loading">회로 및 전파 전파 수식 분석 중…</string>
+    <string name="exam_session_complete_title">훈련 완료</string>
+    <string name="exam_session_score_summary">%1$d / %2$d 정답 (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">FCC 합격 기준 달성 (74% 이상)</string>
+    <string name="exam_session_review_needed" formatted="false">74% 미만 서브엘리먼트 재복습 필요</string>
+    <string name="exam_empty_weak_title">취약한 서브엘리먼트가 없습니다</string>
+    <string name="exam_empty_weak_body">라이트너 훈련에서 먼저 문제를 풀고 복습이 필요한 서브엘리먼트를 파악하세요.</string>
+    <string name="exam_start_leitner_cta">라이트너 훈련 시작</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">회로도 인스펙터</string>
+    <string name="schematic_sheet_subtitle">아래 회로 노드를 탭하여 RF 역할과 리액턴스 동작을 검사하세요.</string>
+    <string name="schematic_node_role_header">부품 역할</string>
+    <string name="schematic_interactive_hint">인터랙티브 벡터 다이어그램</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">ITU / ARRL 밴드플랜 아틀라스</string>
+    <string name="bands_search_hint">밴드 또는 MHz 검색 (예: 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">모든 모드</string>
+    <string name="bands_filter_mode_cw">CW</string>
+    <string name="bands_filter_mode_data">데이터/FT8</string>
+    <string name="bands_filter_mode_ssb">SSB</string>
+    <string name="bands_filter_mode_fm">FM/중계</string>
+    <string name="bands_ruler_label">스펙트럼 룰러 (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">호출 주파수: %1$s MHz</string>
+    <string name="bands_power_limit">최대 공중선 전력: %1$d W PEP</string>
+    <string name="bands_empty_title">일치하는 할당이 없습니다</string>
+    <string name="bands_empty_body">모드 필터나 주파수 검색을 지우고 모든 아마추어 밴드를 확인하세요.</string>
+    <string name="bands_clear_filters">필터 초기화</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">다이폴 &amp; 급전선 실험실</string>
+    <string name="antenna_type_dipole">반파장 다이폴</string>
+    <string name="antenna_type_vertical">1/4파장 수직 안테나</string>
+    <string name="antenna_freq_label">공진 주파수 (MHz)</string>
+    <string name="antenna_feedline_ft_label">급전선 길이 (피트)</string>
+    <string name="antenna_swr_label">목표 SWR (1.0 – 10.0)</string>
+    <string name="antenna_coax_label">급전선 종류</string>
+    <string name="antenna_total_length_ft">총 길이: %1$s 피트</string>
+    <string name="antenna_each_leg_ft">각 레그: %1$s 피트 (%2$s m)</string>
+    <string name="antenna_wavelength_m">자유 공간 파장 λ: %1$s m</string>
+    <string name="antenna_coax_loss_db">총 손실: %1$s dB</string>
+    <string name="antenna_erp_percent">급전점 전력: %1$s%%</string>
+    <string name="antenna_stub_ft">1/4파장 동축 스터브: %1$s 피트</string>
+    <string name="antenna_save_preset">필드 프리셋 저장</string>
+    <string name="antenna_preset_name_hint">프리셋 이름 (예: 20m POTA 다이폴)</string>
+    <string name="antenna_saved_presets_title">저장된 필드 킷 프리셋</string>
+    <string name="antenna_presets_empty">저장된 다이폴 프리셋이 없습니다. 위에서 주파수를 조율하고 필드용으로 저장하세요.</string>
+    <string name="antenna_invalid_input">유효한 주파수 (1.8–450 MHz), 길이 및 SWR을 입력하세요.</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">서브엘리먼트 숙련도 &amp; 기록</string>
+    <string name="log_total_attempts">세션수: %1$d</string>
+    <string name="log_average_score">평균 점수: %1$d%%</string>
+    <string name="log_qotd_streak">연속 정답: %1$d</string>
+    <string name="log_weakest_section">가장 취약한 서브엘리먼트</string>
+    <string name="log_recent_sessions">최근 모의 세션</string>
+    <string name="log_export_csv">CSV 내보내기</string>
+    <string name="log_export_json">JSON 백업</string>
+    <string name="log_export_pdf">PDF 진단 (Pro)</string>
+    <string name="log_import_json">JSON 복원</string>
+    <string name="log_share_summary">분해내역 공유</string>
+    <string name="log_empty_history">훈련 세션을 완료하여 서브엘리먼트 숙련도와 점수 기록을 추적하세요.</string>
+    <string name="log_qotd_trigger_btn">오늘의 퀴즈 알림 전송</string>
+    <string name="log_qotd_posted">오늘의 FCC 문제가 알림에 게시되었습니다.</string>
+    <string name="log_qotd_permission_needed">오늘의 퀴즈 액션을 받으려면 시스템 설정에서 알림을 허용하세요.</string>
+    <string name="log_import_success">JSON에서 %1$d개의 학습 기록을 복원했습니다.</string>
+    <string name="log_import_failed">백업 파일이 유효하지 않거나 512KB 안전 제한을 초과합니다.</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">오늘의 FCC 문제</string>
+    <string name="qotd_channel_desc">인라인 A/B/C/D 정답 액션이 포함된 일일 퀴즈.</string>
+    <string name="qotd_notification_title">BandKey 오늘의 FCC 퀴즈 · %1$s</string>
+    <string name="qotd_result_correct">정답! 연속: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">정답은 %1$s 였습니다 · %2$s</string>
+    <string name="qotd_open_app">BandKey 열기</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">Gemini 2.5 RF 개념 튜터</string>
+    <string name="ai_tutor_live_badge">실시간 Gemini 2.5 Flash</string>
+    <string name="ai_tutor_offline_badge">오프라인 필드 브리프</string>
+    <string name="ai_tutor_analogy_label">필드 비유</string>
+    <string name="ai_tutor_math_label">단계별 RF 수학</string>
+    <string name="ai_tutor_takeaway_label">시험 핵심 포인트</string>
+    <string name="ai_tutor_mnemonic_label">기억 보조 도구</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">BandKey Pro 워크벤치</string>
+    <string name="pro_subtitle">Gemini 2.5 RF 회로도 튜터, PDF 진단 패킷, 맞춤형 취약 주제 훈련 및 암호화된 멀티 기기 클라우드 동기화를 해제합니다.</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash 구조화된 RF &amp; 회로도 튜터</string>
+    <string name="pro_feature_pdf">인쇄 가능한 PDF 진단 패킷 &amp; 다이폴 빌드 시트</string>
+    <string name="pro_feature_sync">멀티 기기 클라우드 동기화 (인증 + Cloud Firestore)</string>
+    <string name="pro_feature_drills">맞춤형 취약 주제 훈련 제너레이터 &amp; 필드 킷 프리셋</string>
+    <string name="pro_plan_monthly">월간 · $3.99/월</string>
+    <string name="pro_plan_yearly">연간 · $24.99/년</string>
+    <string name="pro_plan_best_value">최고 가성비</string>
+    <string name="pro_plan_lifetime">평생 소장 · $44.99</string>
+    <string name="pro_restore_purchases">구매 복원</string>
+    <string name="pro_active_status">BandKey Pro 활성화됨</string>
+    <string name="pro_pending_status">Play 스토어 확인 대기 중…</string>
+    <string name="pro_billing_unavailable">오프라인 시 Play 결제를 사용할 수 없습니다. 테스트를 위해 아래 프리뷰 모드를 사용하세요.</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">필드 콘솔 설정</string>
+    <string name="settings_appearance_section">외관 &amp; 접근성</string>
+    <string name="settings_theme_system">시스템 테마</string>
+    <string name="settings_theme_light">라이트 (필드 페이퍼)</string>
+    <string name="settings_theme_dark">다크 (벤치 섀시)</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_daily_qotd">오늘의 문제 알림</string>
+    <string name="settings_cloud_section">선택적 클라우드 동기화</string>
+    <string name="settings_cloud_desc">Google로 선택 로그인하여 기기 간에 시험 진행 상황과 안테나 빌드를 동기화합니다.</string>
+    <string name="settings_google_signin">Google로 로그인</string>
+    <string name="settings_signout">로그아웃</string>
+    <string name="settings_sync_now">지금 동기화</string>
+    <string name="settings_sync_signed_in">%1$s(으)로 로그인됨</string>
+    <string name="settings_sync_offline_mode">오프라인 로컬 모드 (강제 로그인 없음)</string>
+    <string name="settings_sync_status_ok">클라우드 동기화 완료</string>
+    <string name="settings_pro_preview_title">Pro 프리뷰 테스트 / 디버그</string>
+    <string name="settings_pro_preview_desc">Play 결제 없이 AI 튜터, PDF 내보내기, 취약 주제 훈련을 테스트하기 위해 로컬에서 Pro 티어를 전환합니다.</string>
+    <string name="settings_upgrade_pro">BandKey Pro로 업그레이드</string>
+</resources>
