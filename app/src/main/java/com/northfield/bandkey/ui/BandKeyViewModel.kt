@@ -107,7 +107,7 @@ data class BandKeyUiState(
         get() = billing.hasPlayProEntitlement || prefs.debugProPreviewEnabled
 }
 
-class BandKeyViewModel @JvmOverloads constructor(
+class BandKeyViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
 
