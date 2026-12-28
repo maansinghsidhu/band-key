@@ -133,31 +133,26 @@ fun AntennaLabScreen(
                 .testTag("input_freq_mhz"),
         )
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            OutlinedTextField(
-                value = state.feedlineInput,
-                onValueChange = { onUpdateInputs(state.frequencyInput, it, state.swrInput) },
-                label = { Text(stringResource(R.string.antenna_feedline_ft_label)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("input_feedline_ft"),
-            )
-            OutlinedTextField(
-                value = state.swrInput,
-                onValueChange = { onUpdateInputs(state.frequencyInput, state.feedlineInput, it) },
-                label = { Text(stringResource(R.string.antenna_swr_label)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("input_swr"),
-            )
-        }
+        OutlinedTextField(
+            value = state.feedlineInput,
+            onValueChange = { onUpdateInputs(state.frequencyInput, it, state.swrInput) },
+            label = { Text(stringResource(R.string.antenna_feedline_ft_label)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("input_feedline_ft"),
+        )
+        OutlinedTextField(
+            value = state.swrInput,
+            onValueChange = { onUpdateInputs(state.frequencyInput, state.feedlineInput, it) },
+            label = { Text(stringResource(R.string.antenna_swr_label)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("input_swr"),
+        )
 
         if (!state.isInputValid) {
             Text(

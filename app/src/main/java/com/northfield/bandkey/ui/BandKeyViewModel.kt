@@ -4,8 +4,11 @@ import android.app.Activity
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.bandkey.BandKeyApplication
+import com.northfield.bandkey.BuildConfig
+import com.northfield.bandkey.R
 import com.northfield.bandkey.data.billing.BillingUiState
 import com.northfield.bandkey.data.cloud.CloudAuthState
 import com.northfield.bandkey.data.export.PdfDiagnosticExporter
@@ -28,6 +31,7 @@ import com.northfield.bandkey.domain.ExportBuildRecord
 import com.northfield.bandkey.domain.ExportBundle
 import com.northfield.bandkey.domain.ExportFormatter
 import com.northfield.bandkey.domain.LicenseClass
+import com.northfield.bandkey.domain.NcvecQuestionBank
 import com.northfield.bandkey.domain.OperatingMode
 import com.northfield.bandkey.domain.QuestionPoolEngine
 import com.northfield.bandkey.domain.SchematicSpec
@@ -104,11 +108,12 @@ data class BandKeyUiState(
     val statusBanner: String? = null,
 ) {
     val isProActive: Boolean
-        get() = billing.hasPlayProEntitlement || prefs.debugProPreviewEnabled
+        get() = billing.hasPlayProEntitlement || (BuildConfig.DEBUG && prefs.debugProPreviewEnabled)
 }
 
-class BandKeyViewModel(
+class BandKeyViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
 
     private val app = application as BandKeyApplication
@@ -118,9 +123,9 @@ class BandKeyViewModel(
     private val tutorRepo = app.rfTutorRepository
     private val cloudRepo = app.cloudSyncRepository
 
-    private val examState = MutableStateFlow(ExamDrillState())
-    private val bandAtlasState = MutableStateFlow(BandAtlasState())
-    private val antennaLabState = MutableStateFlow(AntennaLabState())
+    private val examState = MutableStateFlow(restoreExamState())
+    private val bandAtlasState = MutableStateFlow(restoreBandAtlasState())
+    private val antennaLabState = MutableStateFlow(restoreAntennaLabState())
     private val inspectorSchematic = MutableStateFlow<SchematicSpec?>(null)
     private val aiTutorQuestion = MutableStateFlow<ExamQuestion?>(null)
     private val aiTutorLoading = MutableStateFlow(false)
@@ -191,8 +196,95 @@ class BandKeyViewModel(
     init {
         viewModelScope.launch {
             val initialPrefs = prefsRepo.current()
-            startDrill(initialPrefs.selectedClass, DrillMode.LEITNER)
+            if (examState.value.questions.isEmpty()) {
+                startDrill(initialPrefs.selectedClass, examState.value.drillMode)
+            }
         }
+    }
+
+    private fun restoreExamState(): ExamDrillState {
+        val ids = savedStateHandle.get<ArrayList<String>>(KEY_DRILL_IDS) ?: emptyList()
+        val byId = NcvecQuestionBank.allQuestions.associateBy { it.id }
+        val restoredQuestions = ids.mapNotNull { byId[it] }
+        val drillClass = savedStateHandle.get<String>(KEY_DRILL_CLASS)
+            ?.let { runCatching { LicenseClass.valueOf(it) }.getOrNull() }
+            ?: LicenseClass.TECHNICIAN
+        val drillMode = savedStateHandle.get<String>(KEY_DRILL_MODE)
+            ?.let { runCatching { DrillMode.valueOf(it) }.getOrNull() }
+            ?: DrillMode.LEITNER
+        val idx = savedStateHandle.get<Int>(KEY_DRILL_INDEX) ?: 0
+        val sel = savedStateHandle.get<Int>(KEY_DRILL_CHOICE)?.takeIf { it >= 0 }
+        val correct = savedStateHandle.get<Int>(KEY_DRILL_CORRECT) ?: 0
+        val complete = savedStateHandle.get<Boolean>(KEY_DRILL_COMPLETE) ?: false
+        return ExamDrillState(
+            drillClass = drillClass,
+            drillMode = drillMode,
+            questions = restoredQuestions,
+            currentIndex = idx.coerceIn(0, (restoredQuestions.size - 1).coerceAtLeast(0)),
+            selectedChoiceIndex = sel,
+            correctCount = correct,
+            isComplete = complete,
+        )
+    }
+
+    private fun persistExamState(state: ExamDrillState) {
+        savedStateHandle[KEY_DRILL_IDS] = ArrayList(state.questions.map { it.id })
+        savedStateHandle[KEY_DRILL_CLASS] = state.drillClass.name
+        savedStateHandle[KEY_DRILL_MODE] = state.drillMode.name
+        savedStateHandle[KEY_DRILL_INDEX] = state.currentIndex
+        savedStateHandle[KEY_DRILL_CHOICE] = state.selectedChoiceIndex ?: -1
+        savedStateHandle[KEY_DRILL_CORRECT] = state.correctCount
+        savedStateHandle[KEY_DRILL_COMPLETE] = state.isComplete
+    }
+
+    private fun restoreBandAtlasState(): BandAtlasState {
+        val classFilter = savedStateHandle.get<String>(KEY_BAND_CLASS)
+            ?.let { runCatching { LicenseClass.valueOf(it) }.getOrNull() }
+        val modeFilter = savedStateHandle.get<String>(KEY_BAND_MODE)
+            ?.let { runCatching { OperatingMode.valueOf(it) }.getOrNull() }
+        val query = savedStateHandle.get<String>(KEY_BAND_QUERY) ?: ""
+        val filtered = BandPlanEngine.filter(classFilter, modeFilter, query)
+        val selId = savedStateHandle.get<String>(KEY_BAND_SELECTED) ?: "20m"
+        val selected = filtered.firstOrNull { it.id == selId }
+            ?: BandPlanEngine.allAllocations.firstOrNull { it.id == selId }
+            ?: BandPlanEngine.allAllocations.first()
+        return BandAtlasState(
+            classFilter = classFilter,
+            modeFilter = modeFilter,
+            searchQuery = query,
+            selectedBand = selected,
+            filteredBands = filtered,
+        )
+    }
+
+    private fun restoreAntennaLabState(): AntennaLabState {
+        val type = savedStateHandle.get<String>(KEY_ANT_TYPE)
+            ?.let { runCatching { AntennaType.valueOf(it) }.getOrNull() }
+            ?: AntennaType.HALF_WAVE_DIPOLE
+        val coax = savedStateHandle.get<String>(KEY_ANT_COAX)
+            ?.let { runCatching { CoaxType.valueOf(it) }.getOrNull() }
+            ?: CoaxType.RG8X
+        val freq = savedStateHandle.get<String>(KEY_ANT_FREQ) ?: "14.200"
+        val feed = savedStateHandle.get<String>(KEY_ANT_FEED) ?: "50"
+        val swr = savedStateHandle.get<String>(KEY_ANT_SWR) ?: "1.3"
+        val f = freq.trim().toDoubleOrNull()
+        val len = feed.trim().toDoubleOrNull()
+        val s = swr.trim().toDoubleOrNull()
+        val valid = AntennaCalculatorEngine.isValidInput(f, len, s)
+        val result = if (valid && f != null && len != null && s != null) {
+            AntennaCalculatorEngine.calculate(f, type, coax, len, s)
+        } else {
+            AntennaCalculatorEngine.calculate(14.200, type, coax, 50.0, 1.3)
+        }
+        return AntennaLabState(
+            antennaType = type,
+            coaxType = coax,
+            frequencyInput = freq,
+            feedlineInput = feed,
+            swrInput = swr,
+            isInputValid = valid,
+            result = result,
+        )
     }
 
     fun startDrill(licenseClass: LicenseClass, mode: DrillMode) {
@@ -215,7 +307,7 @@ class BandKeyViewModel(
                 maxQuestions = 10,
             )
             sessionMissCounts.clear()
-            examState.value = ExamDrillState(
+            val next = ExamDrillState(
                 drillClass = licenseClass,
                 drillMode = mode,
                 questions = questions,
@@ -225,6 +317,8 @@ class BandKeyViewModel(
                 isComplete = false,
                 sessionStartedMs = System.currentTimeMillis(),
             )
+            examState.value = next
+            persistExamState(next)
         }
     }
 
@@ -238,10 +332,12 @@ class BandKeyViewModel(
             sessionMissCounts[question.subelementCode] =
                 (sessionMissCounts[question.subelementCode] ?: 0) + 1
         }
-        examState.value = current.copy(
+        val next = current.copy(
             selectedChoiceIndex = choiceIndex,
             correctCount = current.correctCount + if (isCorrect) 1 else 0,
         )
+        examState.value = next
+        persistExamState(next)
 
         viewModelScope.launch {
             val dao = db.subelementStatDao()
@@ -265,10 +361,12 @@ class BandKeyViewModel(
         if (current.questions.isEmpty()) return
 
         if (current.currentIndex + 1 < current.questions.size) {
-            examState.value = current.copy(
+            val next = current.copy(
                 currentIndex = current.currentIndex + 1,
                 selectedChoiceIndex = null,
             )
+            examState.value = next
+            persistExamState(next)
         } else {
             val total = current.questions.size
             val pct = QuestionPoolEngine.calculateScorePercent(current.correctCount, total)
@@ -278,10 +376,12 @@ class BandKeyViewModel(
             val now = System.currentTimeMillis()
             val durationSec = ((now - current.sessionStartedMs) / 1000L).toInt().coerceAtLeast(1)
 
-            examState.value = current.copy(
+            val done = current.copy(
                 isComplete = true,
                 lastWeakestSubelement = weakest,
             )
+            examState.value = done
+            persistExamState(done)
 
             viewModelScope.launch {
                 db.examAttemptDao().upsert(
@@ -344,6 +444,10 @@ class BandKeyViewModel(
             selectedBand = selected,
             filteredBands = filtered,
         )
+        savedStateHandle[KEY_BAND_CLASS] = classFilter?.name
+        savedStateHandle[KEY_BAND_MODE] = modeFilter?.name
+        savedStateHandle[KEY_BAND_QUERY] = searchQuery
+        savedStateHandle[KEY_BAND_SELECTED] = selected.id
     }
 
     fun resetBandFilters() {
@@ -352,6 +456,7 @@ class BandKeyViewModel(
 
     fun selectBand(band: BandAllocation) {
         bandAtlasState.value = bandAtlasState.value.copy(selectedBand = band)
+        savedStateHandle[KEY_BAND_SELECTED] = band.id
     }
 
     fun setAntennaType(type: AntennaType) {
@@ -396,6 +501,11 @@ class BandKeyViewModel(
             draft.result
         }
         antennaLabState.value = draft.copy(isInputValid = valid, result = result)
+        savedStateHandle[KEY_ANT_TYPE] = draft.antennaType.name
+        savedStateHandle[KEY_ANT_COAX] = draft.coaxType.name
+        savedStateHandle[KEY_ANT_FREQ] = draft.frequencyInput
+        savedStateHandle[KEY_ANT_FEED] = draft.feedlineInput
+        savedStateHandle[KEY_ANT_SWR] = draft.swrInput
     }
 
     fun saveAntennaPreset() {
@@ -604,7 +714,10 @@ class BandKeyViewModel(
     }
 
     fun launchPurchase(activity: Activity, productId: String) {
-        billingManager.launchPurchase(activity, productId)
+        val launched = billingManager.launchPurchase(activity, productId)
+        if (!launched) {
+            showStatus(app.getString(R.string.pro_billing_unavailable))
+        }
     }
 
     fun restorePurchases() {
@@ -661,4 +774,23 @@ class BandKeyViewModel(
         val antenna: AntennaLabState,
         val modal: ModalSnapshot,
     )
+
+    companion object {
+        private const val KEY_DRILL_IDS = "drill_ids"
+        private const val KEY_DRILL_CLASS = "drill_class"
+        private const val KEY_DRILL_MODE = "drill_mode"
+        private const val KEY_DRILL_INDEX = "drill_index"
+        private const val KEY_DRILL_CHOICE = "drill_choice"
+        private const val KEY_DRILL_CORRECT = "drill_correct"
+        private const val KEY_DRILL_COMPLETE = "drill_complete"
+        private const val KEY_BAND_CLASS = "band_class"
+        private const val KEY_BAND_MODE = "band_mode"
+        private const val KEY_BAND_QUERY = "band_query"
+        private const val KEY_BAND_SELECTED = "band_selected"
+        private const val KEY_ANT_TYPE = "ant_type"
+        private const val KEY_ANT_COAX = "ant_coax"
+        private const val KEY_ANT_FREQ = "ant_freq"
+        private const val KEY_ANT_FEED = "ant_feed"
+        private const val KEY_ANT_SWR = "ant_swr"
+    }
 }

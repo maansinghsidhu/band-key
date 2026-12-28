@@ -1,0 +1,36 @@
+appId: com.northfield.bandkey
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "tab_bands"
+- assertVisible:
+    id: "canvas_spectrum_ruler"
+- tapOn:
+    id: "input_band_search"
+- inputText: "40m"
+- hideKeyboard
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 30%"
+- assertVisible:
+    id: "band_row_40m"
+- takeScreenshot: "02-band-atlas"
+- tapOn:
+    id: "tab_dipole"
+- assertVisible:
+    id: "canvas_dipole_geometry"
+- tapOn:
+    id: "preset_freq_40m"
+- swipe:
+    start: "8%, 80%"
+    end: "8%, 20%"
+- assertVisible:
+    id: "txt_total_length_ft"
+- tapOn:
+    id: "input_preset_label"
+- inputText: "40m POTA"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_preset"
+- takeScreenshot: "02-dipole-calculator"

@@ -1,0 +1,37 @@
+appId: com.northfield.bandkey
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "btn_settings"
+- assertVisible:
+    id: "sheet_settings"
+- swipe:
+    start: "8%, 80%"
+    end: "8%, 20%"
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "btn_close_settings"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 35%"
+- tapOn:
+    id: "choice_0"
+- swipe:
+    start: "8%, 80%"
+    end: "8%, 20%"
+- tapOn:
+    id: "btn_ai_tutor"
+- assertVisible:
+    id: "sheet_ai_tutor"
+- takeScreenshot: "03-pro-ai-tutor"
+- tapOn:
+    text: "Close"
+- tapOn:
+    id: "tab_log"
+- assertVisible:
+    id: "txt_log_sessions"
+- assertVisible:
+    id: "btn_send_qotd"
+- takeScreenshot: "03-weak-subelements-log"

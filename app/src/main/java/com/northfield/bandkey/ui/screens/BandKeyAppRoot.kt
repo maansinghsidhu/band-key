@@ -2,6 +2,7 @@ package com.northfield.bandkey.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
@@ -46,6 +49,7 @@ import com.northfield.bandkey.R
 import com.northfield.bandkey.ui.BandKeyTab
 import com.northfield.bandkey.ui.BandKeyUiState
 import com.northfield.bandkey.ui.BandKeyViewModel
+import com.northfield.bandkey.ui.theme.LightOnSurface
 import com.northfield.bandkey.ui.theme.TacticalAmber
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -54,6 +58,7 @@ fun BandKeyAppRoot(
     uiState: BandKeyUiState,
     viewModel: BandKeyViewModel,
     onTriggerQotdNotification: () -> Unit,
+    onToggleDailyQotd: (Boolean) -> Unit,
     onSharePlainText: () -> Unit,
     onExportCsv: () -> Unit,
     onExportJson: () -> Unit,
@@ -182,7 +187,7 @@ fun BandKeyAppRoot(
             isProActive = uiState.isProActive,
             onSetThemeMode = viewModel::setThemeMode,
             onSetDynamicColor = viewModel::setDynamicColor,
-            onSetDailyQotd = viewModel::setDailyQotdEnabled,
+            onSetDailyQotd = onToggleDailyQotd,
             onSetDebugProPreview = viewModel::setDebugProPreview,
             onOpenPaywall = { showPaywall = true },
             onGoogleSignIn = onGoogleSignIn,
@@ -228,7 +233,7 @@ private fun TacticalConsoleHeader(
                         text = stringResource(R.string.app_tagline),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -242,7 +247,7 @@ private fun TacticalConsoleHeader(
                         color = if (isProActive) TacticalAmber else MaterialTheme.colorScheme.surfaceVariant,
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier
-                            .heightIn(min = 48.dp)
+                            .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                             .testTag("btn_tier_badge"),
                     ) {
                         Box(
@@ -256,7 +261,11 @@ private fun TacticalConsoleHeader(
                                     stringResource(R.string.action_free_badge)
                                 },
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                color = if (isProActive) {
+                                    LightOnSurface
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
                             )
                         }
                     }
@@ -277,7 +286,9 @@ private fun TacticalConsoleHeader(
 
             // Segmented Band-Chart Mode Switcher
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 val tabs = listOf(
@@ -291,7 +302,7 @@ private fun TacticalConsoleHeader(
                     OutlinedButton(
                         onClick = { onSelectTab(tab) },
                         shape = RoundedCornerShape(10.dp),
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 8.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(
                             containerColor = if (selected) {
                                 MaterialTheme.colorScheme.primary
@@ -313,15 +324,13 @@ private fun TacticalConsoleHeader(
                             },
                         ),
                         modifier = Modifier
-                            .weight(1f)
+                            .widthIn(min = 78.dp)
                             .heightIn(min = 48.dp)
                             .testTag(tag),
                     ) {
                         Text(
                             text = label,
                             style = MaterialTheme.typography.labelMedium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }

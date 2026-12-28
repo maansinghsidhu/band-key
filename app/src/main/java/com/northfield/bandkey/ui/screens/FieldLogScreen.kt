@@ -179,6 +179,7 @@ fun FieldLogScreen(
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
                             val badgeText = stringResource(
                                 R.string.exam_subelement_badge,
@@ -188,6 +189,9 @@ fun FieldLogScreen(
                             Text(
                                 text = badgeText,
                                 style = MaterialTheme.typography.labelLarge,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 8.dp),
                             )
                             Text(
                                 text = "${stat.correct}/${stat.attempts} (${stat.accuracyPercent}%)",

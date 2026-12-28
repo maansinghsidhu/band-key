@@ -48,8 +48,10 @@ fun SpectrumRulerCanvas(
             .pointerInput(bands) {
                 detectTapGestures { offset ->
                     if (bands.isEmpty()) return@detectTapGestures
-                    val slotWidth = size.width.toFloat() / bands.size
-                    val index = (offset.x / slotWidth).toInt().coerceIn(0, bands.lastIndex)
+                    val padX = 12f
+                    val usableW = (size.width - padX * 2f).coerceAtLeast(1f)
+                    val normalized = ((offset.x - padX) / usableW).coerceIn(0f, 0.9999f)
+                    val index = (normalized * bands.size).toInt().coerceIn(0, bands.lastIndex)
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     onSelectBand(bands[index])
                 }

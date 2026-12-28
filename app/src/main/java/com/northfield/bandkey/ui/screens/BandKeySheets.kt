@@ -44,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.bandkey.BuildConfig
 import com.northfield.bandkey.R
 import com.northfield.bandkey.data.billing.BillingManager
 import com.northfield.bandkey.data.billing.BillingStatus
@@ -55,6 +56,7 @@ import com.northfield.bandkey.domain.AiTutorBreakdown
 import com.northfield.bandkey.domain.ExamQuestion
 import com.northfield.bandkey.domain.SchematicSpec
 import com.northfield.bandkey.ui.components.SchematicDiagramCanvas
+import com.northfield.bandkey.ui.theme.LightOnSurface
 import com.northfield.bandkey.ui.theme.TacticalAmber
 import com.northfield.bandkey.ui.theme.TacticalEmerald
 
@@ -339,7 +341,11 @@ fun ProPaywallSheet(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = TacticalAmber)
+                    Icon(
+                        Icons.Outlined.CheckCircle,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
                     Text(feature, style = MaterialTheme.typography.bodyMedium)
                 }
             }
@@ -383,7 +389,7 @@ fun ProPaywallSheet(
                         Text(
                             text = stringResource(R.string.pro_plan_best_value),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = LightOnSurface,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         )
                     }
@@ -591,47 +597,49 @@ fun SettingsSheet(
                 }
             }
 
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+            if (BuildConfig.DEBUG) {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.settings_pro_preview_title),
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_pro_preview_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.settings_pro_preview_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
+                                Text(
+                                    text = stringResource(R.string.settings_pro_preview_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Switch(
+                                checked = prefs.debugProPreviewEnabled,
+                                onCheckedChange = onSetDebugProPreview,
+                                modifier = Modifier.testTag("switch_debug_pro_preview"),
                             )
                         }
-                        Switch(
-                            checked = prefs.debugProPreviewEnabled,
-                            onCheckedChange = onSetDebugProPreview,
-                            modifier = Modifier.testTag("switch_debug_pro_preview"),
-                        )
-                    }
-                    if (!isProActive) {
-                        Button(
-                            onClick = {
-                                onDismiss()
-                                onOpenPaywall()
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(R.string.settings_upgrade_pro))
+                        if (!isProActive) {
+                            Button(
+                                onClick = {
+                                    onDismiss()
+                                    onOpenPaywall()
+                                },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(R.string.settings_upgrade_pro))
+                            }
                         }
                     }
                 }
