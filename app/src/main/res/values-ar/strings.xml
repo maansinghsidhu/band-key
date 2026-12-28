@@ -106,7 +106,7 @@
     <string name="log_qotd_trigger_btn">إرسال إشعار الاختبار اليومي</string>
     <string name="log_qotd_posted">تم نشر سؤال FCC اليومي في الإشعارات.</string>
     <string name="log_qotd_permission_needed">اسمِح بالاشعارات في إعدادات النظام لتلقي إجراءات الاختبار اليومي.</string>
-    <string name="log_import_success">تم استعادة %1$s سجل دراسة من JSON.</string>
+    <string name="log_import_success">تم استعادة %1$d سجل دراسة من JSON.</string>
     <string name="log_import_failed">ملف النسخ الاحتياطي غير صالح أو يتجاوز حد الأمان 512 كيلوبايت.</string>
 
     <!-- Daily QOTD Notification -->

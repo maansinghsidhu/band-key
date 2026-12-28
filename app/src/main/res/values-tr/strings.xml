@@ -106,7 +106,7 @@
     <string name="log_qotd_trigger_btn">Günlük Sınav Bildirimi Gönder</string>
     <string name="log_qotd_posted">Günlük FCC Günü Soru Bildirimi yayınlandı.</string>
     <string name="log_qotd_permission_needed">Günlük sınav eylemlerini almak için sistem ayarlarından bildirimlere izin verin.</string>
-    <string name="log_import_success">JSON\'dan %1$s çalışma kaydı geri yüklendi.</string>
+    <string name="log_import_success">JSON\'dan %1$d çalışma kaydı geri yüklendi.</string>
     <string name="log_import_failed">Yedek dosyası geçersiz veya 512 KB güvenlik sınırını aşıyor.</string>
 
     <!-- Daily QOTD Notification -->
