@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">دليل الترددات اللاسلكية الميداني واختبار FCC</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">الامتحان</string>
+    <string name="nav_band_atlas">النطاقات</string>
+    <string name="nav_antenna_lab">الهوائي ثنائي القطب</string>
+    <string name="nav_field_log">السجل</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_pro_badge">احترافي</string>
+    <string name="action_free_badge">مجاني</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_share">مشاركة</string>
+
+    <!-- License Classes -->
+    <string name="class_all">جميع الفئات</string>
+    <string name="class_technician">فني</string>
+    <string name="class_general">عام</string>
+    <string name="class_extra">إضافي</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">تدريب بنك أسئلة FCC</string>
+    <string name="exam_mode_full_drill">تدريب لايتنر</string>
+    <string name="exam_mode_schematic_only">المخططات الهندسية</string>
+    <string name="exam_mode_weak_topics">المواضيع الضعيفة</string>
+    <string name="exam_question_counter">السؤال %1$d من %2$d</string>
+    <string name="exam_subelement_badge">%1$s · صندوق %2$d</string>
+    <string name="exam_inspect_schematic">فحص المخطط</string>
+    <string name="exam_correct_feedback">صحيح — %1$s</string>
+    <string name="exam_incorrect_feedback">خطأ — الإجابة الصحيحة هي %1$s</string>
+    <string name="exam_next_question">السؤال التالي</string>
+    <string name="exam_finish_session">إنهاء التدريب</string>
+    <string name="exam_restart_session">تدريب جديد</string>
+    <string name="exam_ai_tutor_button">اسأل معلم Gemini للترددات اللاسلكية</string>
+    <string name="exam_ai_tutor_pro_button">فتح معلم الترددات اللاسلكية الذكي (احترافي)</string>
+    <string name="exam_ai_tutor_loading">جاري تحليل الدائرة وحسابات الانتشار…</string>
+    <string name="exam_session_complete_title">اكتمل التدريب</string>
+    <string name="exam_session_score_summary">%1$d / %2$d صحيح (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">تم استيفاء عتبة نجاح FCC (74%+)</string>
+    <string name="exam_session_review_needed" formatted="false">استمر في تدريب العناصر الفرعية الأقل من 74%</string>
+    <string name="exam_empty_weak_title">لا توجد عناصر فرعية ضعيفة بعد</string>
+    <string name="exam_empty_weak_body">أجب عن الأسئلة في تدريب لايتنر أولاً لتحديد العناصر الفرعية التي تحتاج إلى مراجعة.</string>
+    <string name="exam_start_leitner_cta">بدء تدريب لايتنر</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">فاحص المخططات</string>
+    <string name="schematic_sheet_subtitle">اضغط على عقدة الدائرة أدناه لفحص دور الترددات اللاسلكية وسلوك المفاعلة.</string>
+    <string name="schematic_node_role_header">دور المكون</string>
+    <string name="schematic_interactive_hint">مخطط متجهات تفاعلي</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">أطلس خطة نطاقات ITU / ARRL</string>
+    <string name="bands_search_hint">بحث عن نطاق أو ميغاهرتز (مثل 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">جميع الأنماط</string>
+    <string name="bands_filter_mode_cw">مورس (CW)</string>
+    <string name="bands_filter_mode_data">بيانات/FT8</string>
+    <string name="bands_filter_mode_ssb">النطاق الجانبي الأحادي (SSB)</string>
+    <string name="bands_filter_mode_fm">تضمين التردد (FM/Rpt)</string>
+    <string name="bands_ruler_label">مسطرة الطيف (160 متر – 70 سم)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s ميغاهرتز</string>
+    <string name="bands_calling_freq">الاستدعاء: %1$s ميغاهرتز</string>
+    <string name="bands_power_limit">القدرة القصوى: %1$d واط PEP</string>
+    <string name="bands_empty_title">لا توجد تخصيصات مطابقة</string>
+    <string name="bands_empty_body">قم بتفريغ تصفية الأنماط أو بحث الترددات لعرض جميع نطاقات الهواة.</string>
+    <string name="bands_clear_filters">إعادة تعيين المرشحات</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">مختبر الهوائي ثنائي القطب وخط التغذية</string>
+    <string name="antenna_type_dipole">هوائي ثنائي القطب نصف موجة</string>
+    <string name="antenna_type_vertical">هوائي عمودي ربع موجة</string>
+    <string name="antenna_freq_label">التردد الرنان (ميغاهرتز)</string>
+    <string name="antenna_feedline_ft_label">طول خط التغذية (قدم)</string>
+    <string name="antenna_swr_label">نسبة الموجة الوقوف المستهدفة (1.0 – 10.0)</string>
+    <string name="antenna_coax_label">نوع خط التغذية</string>
+    <string name="antenna_total_length_ft">الطول الإجمالي: %1$s قدم</string>
+    <string name="antenna_each_leg_ft">كل ذراع: %1$s قدم (%2$s متر)</string>
+    <string name="antenna_wavelength_m">الطول الموجي في الفضاء الحر λ: %1$s متر</string>
+    <string name="antenna_coax_loss_db">إجمالي الفقد: %1$s ديسبل</string>
+    <string name="antenna_erp_percent">القدرة عند نقطة التغذية: %1$s%%</string>
+    <string name="antenna_stub_ft">وصلة كابل محوري ربع موجة: %1$s قدم</string>
+    <string name="antenna_save_preset">حفظ الإعداد المسبق للميدان</string>
+    <string name="antenna_preset_name_hint">تسمية الإعداد المسبق (مثل هوائي POTA 20 متر)</string>
+    <string name="antenna_saved_presets_title">إعدادات مجموعة الميدان المحفوظة</string>
+    <string name="antenna_presets_empty">لا توجد إعدادات هوائي ثنائي القطب محفوظة بعد. قم بضبط التترد أعلاه واحفظه للاستخدام الميداني.</string>
+    <string name="antenna_invalid_input">أدخل تردداً صالحاً (1.8–450 ميغاهرتز)، والطول، ونسبة الموجة الوقوف.</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">جاهزية العناصر الفرعية والسجل</string>
+    <string name="log_total_attempts">الجلسات: %1$d</string>
+    <string name="log_average_score">متوسط الدرجات: %1$d%%</string>
+    <string name="log_qotd_streak">سلسلة الأسئلة اليومية: %1$d</string>
+    <string name="log_weakest_section">أضعف العناصر الفرعية</string>
+    <string name="log_recent_sessions">الجلسات التجريبية الأخيرة</string>
+    <string name="log_export_csv">تصدير CSV</string>
+    <string name="log_export_json">نسخة احتياطية JSON</string>
+    <string name="log_export_pdf">تشخيص PDF (احترافي)</string>
+    <string name="log_import_json">استعادة JSON</string>
+    <string name="log_share_summary">مشاركة الملخص</string>
+    <string name="log_empty_history">أكمل جلسة تدريب لتتبع إتقان العناصر الفرعية وسجل الدرجات.</string>
+    <string name="log_qotd_trigger_btn">إرسال إشعار الاختبار اليومي</string>
+    <string name="log_qotd_posted">تم نشر سؤال FCC اليومي في الإشعارات.</string>
+    <string name="log_qotd_permission_needed">اسمِح بالاشعارات في إعدادات النظام لتلقي إجراءات الاختبار اليومي.</string>
+    <string name="log_import_success">تم استعادة %1$s سجل دراسة من JSON.</string>
+    <string name="log_import_failed">ملف النسخ الاحتياطي غير صالح أو يتجاوز حد الأمان 512 كيلوبايت.</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">سؤال FCC اليومي</string>
+    <string name="qotd_channel_desc">اختبار سؤال اليوم التفاعلي مع أزرار الإجابة المباشرة A/B/C/D.</string>
+    <string name="qotd_notification_title">اختبار BandKey اليومي لـ FCC · %1$s</string>
+    <string name="qotd_result_correct">صحيح! السلسلة: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">كانت الإجابة %1$s · %2$s</string>
+    <string name="qotd_open_app">فتح BandKey</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">معلم مفاهيم الترددات اللاسلكية Gemini 2.5</string>
+    <string name="ai_tutor_live_badge">Gemini 2.5 Flash المباشر</string>
+    <string name="ai_tutor_offline_badge">ملخص ميداني غير متصل</string>
+    <string name="ai_tutor_analogy_label">تشبيه ميداني</string>
+    <string name="ai_tutor_math_label">رياضيات الترددات اللاسلكية خطوة بخطوة</string>
+    <string name="ai_tutor_takeaway_label">الخلاصة الرئيسية للاختبار</string>
+    <string name="ai_tutor_mnemonic_label">وسيلة مساعدة للذاكرة</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">منصة BandKey الاحترافية</string>
+    <string name="pro_subtitle">افتح معلم مخططات الترددات اللاسلكية Gemini 2.5، وحزم تشخيص PDF، وتدريبات المواضيع الضعيفة المخصصة، والمزامنة السحابية المشفرة عبر الأجهزة.</string>
+    <string name="pro_feature_ai">معلم منظم للترددات اللاسلكية والمخططات Gemini 2.5 Flash</string>
+    <string name="pro_feature_pdf">حزمة تشخيص PDF قابلة للطباعة ورقة بناء الهوائي</string>
+    <string name="pro_feature_sync">مزامنة سحابية عبر الأجهزة (المصادقة + Cloud Firestore)</string>
+    <string name="pro_feature_drills">مولد تدريبات المواضيع الضعيفة المخصصة وإعدادات مجموعة الميدان</string>
+    <string name="pro_plan_monthly">شهري · $3.99/شهرياً</string>
+    <string name="pro_plan_yearly">سنوي · $24.99/سنوياً</string>
+    <string name="pro_plan_best_value">أفضل قيمة</string>
+    <string name="pro_plan_lifetime">مدى الحياة · $44.99</string>
+    <string name="pro_restore_purchases">استعادة المشتريات</string>
+    <string name="pro_active_status">BandKey الاحترافي مفعل</string>
+    <string name="pro_pending_status">عملية الشراء في انتظار تأكيد متجر تطبيقات جوجل…</string>
+    <string name="pro_billing_unavailable">نظام الفواتير غير متوفر بدون اتصال. استخدم وضع معاينة الاختبار أدناه.</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">إعدادات وحدة التحكم الميدانية</string>
+    <string name="settings_appearance_section">المظهر وإمكانية الوصول</string>
+    <string name="settings_theme_system">سمة النظام</string>
+    <string name="settings_theme_light">فاتح (ورق ميداني)</string>
+    <string name="settings_theme_dark">داكن (هيكل المنضدة)</string>
+    <string name="settings_dynamic_color">لون Material You الديناميكي</string>
+    <string name="settings_daily_qotd">إشعار سؤال اليوم</string>
+    <string name="settings_cloud_section">المزامنة السحابية الاختيارية</string>
+    <string name="settings_cloud_desc">قم تسجيل الدخول اختيارياً باستخدام Google لمزامنة تقدم الامتحانات وبناء الهوائيات عبر الأجهزة.</string>
+    <string name="settings_google_signin">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_signout">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة الآن</string>
+    <string name="settings_sync_signed_in">مسجل الدخول باسم %1$s</string>
+    <string name="settings_sync_offline_mode">الوضع المحلي بدون اتصال (بدون إجبار على تسجيل الدخول)</string>
+    <string name="settings_sync_status_ok">اكتملت المزامنة السحابية</string>
+    <string name="settings_pro_preview_title">اختبار / تصحيح معاينة النسخة الاحترافية</string>
+    <string name="settings_pro_preview_desc">قم بتبديل الفئة الاحترافية محلياً لاختبار المعلم الذكي وتصدير PDF وتدريبات المواضيع الضعيفة بدون فواتير المتجر.</string>
+    <string name="settings_upgrade_pro">الترقية إلى BandKey الاحترافي</string>
+</resources>

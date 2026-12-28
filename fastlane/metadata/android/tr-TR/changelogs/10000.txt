@@ -1,0 +1,1 @@
+BandKey v1.0.0 ilk sürümü: Çevrimdışı FCC Technician, General &amp; Extra sınav çalışmaları, interaktif vektör şema denetleyicisi, 160m-70cm bant planı spektrum cetveli, dipol &amp; SWR hesaplayıcı ve günlük günün sorusu bildirimleri.

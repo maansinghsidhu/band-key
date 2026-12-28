@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">战术射频现场手册 &amp; FCC 考试</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">考试</string>
+    <string name="nav_band_atlas">频段</string>
+    <string name="nav_antenna_lab">偶极子</string>
+    <string name="nav_field_log">日志</string>
+    <string name="action_settings">设置</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_free_badge">免费版</string>
+    <string name="action_close">关闭</string>
+    <string name="action_retry">重试</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">删除</string>
+    <string name="action_share">分享</string>
+
+    <!-- License Classes -->
+    <string name="class_all">所有级别</string>
+    <string name="class_technician">初级 (Technician)</string>
+    <string name="class_general">中级 (General)</string>
+    <string name="class_extra">高级 (Extra)</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">FCC 题库演练</string>
+    <string name="exam_mode_full_drill">莱特纳记忆法演练</string>
+    <string name="exam_mode_schematic_only">电路图</string>
+    <string name="exam_mode_weak_topics">薄弱考点</string>
+    <string name="exam_question_counter">第 %1$d 题，共 %2$d 题</string>
+    <string name="exam_subelement_badge">%1$s · 盒子 %2$d</string>
+    <string name="exam_inspect_schematic">检查电路图</string>
+    <string name="exam_correct_feedback">回答正确 — %1$s</string>
+    <string name="exam_incorrect_feedback">回答错误 — 正确答案是 %1$s</string>
+    <string name="exam_next_question">下一题</string>
+    <string name="exam_finish_session">结束演练</string>
+    <string name="exam_restart_session">新演练</string>
+    <string name="exam_ai_tutor_button">咨询 Gemini RF 导师</string>
+    <string name="exam_ai_tutor_pro_button">解锁 AI RF 导师 (Pro)</string>
+    <string name="exam_ai_tutor_loading">正在分析电路与传播数学…</string>
+    <string name="exam_session_complete_title">演练完成</string>
+    <string name="exam_session_score_summary">答对 %1$d / %2$d 题 (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">已达 FCC 及格标准 (74%+)</string>
+    <string name="exam_session_review_needed" formatted="false">请继续复习低于 74% 的子元素</string>
+    <string name="exam_empty_weak_title">暂无薄弱子元素</string>
+    <string name="exam_empty_weak_body">请先在莱特纳演练中答题，以便系统识别需要复习的子元素。</string>
+    <string name="exam_start_leitner_cta">开始莱特纳演练</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">电路图检查器</string>
+    <string name="schematic_sheet_subtitle">点击下方电路节点以检查射频角色与电抗行为。</string>
+    <string name="schematic_node_role_header">元件角色</string>
+    <string name="schematic_interactive_hint">交互式矢量图</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">ITU / ARRL 频段规划图集</string>
+    <string name="bands_search_hint">搜索频段或 MHz (例如: 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">全部模式</string>
+    <string name="bands_filter_mode_cw">等幅电报 (CW)</string>
+    <string name="bands_filter_mode_data">数据/FT8</string>
+    <string name="bands_filter_mode_ssb">单边带 (SSB)</string>
+    <string name="bands_filter_mode_fm">调频/中继 (FM/Rpt)</string>
+    <string name="bands_ruler_label">频谱直尺 (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">呼叫频率: %1$s MHz</string>
+    <string name="bands_power_limit">最大发射功率: %1$d W PEP</string>
+    <string name="bands_empty_title">无匹配分配</string>
+    <string name="bands_empty_body">清除模式过滤器或频率搜索以查看所有业余无线音频段。</string>
+    <string name="bands_clear_filters">重置过滤器</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">偶极子 &amp; 馈线实验室</string>
+    <string name="antenna_type_dipole">半波长偶极天线</string>
+    <string name="antenna_type_vertical">四分之一波长垂直天线</string>
+    <string name="antenna_freq_label">谐振频率 (MHz)</string>
+    <string name="antenna_feedline_ft_label">馈线长度 (英尺)</string>
+    <string name="antenna_swr_label">目标驻波比 (1.0 – 10.0)</string>
+    <string name="antenna_coax_label">馈线类型</string>
+    <string name="antenna_total_length_ft">总长度: %1$s 英尺</string>
+    <string name="antenna_each_leg_ft">单臂长度: %1$s 英尺 (%2$s 米)</string>
+    <string name="antenna_wavelength_m">自由空间波长 λ: %1$s 米</string>
+    <string name="antenna_coax_loss_db">总损耗: %1$s dB</string>
+    <string name="antenna_erp_percent">馈点功率: %1$s%%</string>
+    <string name="antenna_stub_ft">四分之一波长同轴短截线: %1$s 英尺</string>
+    <string name="antenna_save_preset">保存野外预设</string>
+    <string name="antenna_preset_name_hint">预设名称 (例如: 20m POTA 偶极子)</string>
+    <string name="antenna_saved_presets_title">已保存的野外套装预设</string>
+    <string name="antenna_presets_empty">暂无保存的偶极子预设。在上方调整频率并保存以供野外使用。</string>
+    <string name="antenna_invalid_input">请输入有效的频率 (1.8–450 MHz)、长度和驻波比。</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">子元素掌握度 &amp; 日志</string>
+    <string name="log_total_attempts">演练次数: %1$d</string>
+    <string name="log_average_score">平均得分: %1$d%%</string>
+    <string name="log_qotd_streak">连续答对: %1$d</string>
+    <string name="log_weakest_section">最薄弱子元素</string>
+    <string name="log_recent_sessions">近期模拟演练</string>
+    <string name="log_export_csv">导出 CSV</string>
+    <string name="log_export_json">备份 JSON</string>
+    <string name="log_export_pdf">PDF 诊断 (Pro)</string>
+    <string name="log_import_json">恢复 JSON</string>
+    <string name="log_share_summary">分享占比详情</string>
+    <string name="log_empty_history">完成一次演练即可追踪子元素掌握度与得分历史。</string>
+    <string name="log_qotd_trigger_btn">发送每日测验通知</string>
+    <string name="log_qotd_posted">每日 FCC 考题已推送到通知栏。</string>
+    <string name="log_qotd_permission_needed">请在系统设置中允许通知以接收每日测验交互。</string>
+    <string name="log_import_success">已从 JSON 恢复 %1$d 条学习记录。</string>
+    <string name="log_import_failed">备份文件无效或超过 512 KB 安全限制。</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">每日 FCC 考题</string>
+    <string name="qotd_channel_desc">带有内联 A/B/C/D 答题操作的每日一题测验。</string>
+    <string name="qotd_notification_title">BandKey 每日 FCC 测验 · %1$s</string>
+    <string name="qotd_result_correct">回答正确！ 连续: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">正确答案是 %1$s · %2$s</string>
+    <string name="qotd_open_app">打开 BandKey</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">Gemini 2.5 RF 概念导师</string>
+    <string name="ai_tutor_live_badge">实时 Gemini 2.5 Flash</string>
+    <string name="ai_tutor_offline_badge">离线野外简报</string>
+    <string name="ai_tutor_analogy_label">现场比喻</string>
+    <string name="ai_tutor_math_label">分步射频数学</string>
+    <string name="ai_tutor_takeaway_label">考试核心要点</string>
+    <string name="ai_tutor_mnemonic_label">记忆窍门</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">BandKey Pro 工作台</string>
+    <string name="pro_subtitle">解锁 Gemini 2.5 RF 电路图导师、PDF 诊断数据包、自定义薄弱考点演练以及加密的多设备云端同步。</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash 结构化 RF &amp; 电路图导师</string>
+    <string name="pro_feature_pdf">可打印的 PDF 诊断数据包 &amp; 偶极子构建规格书</string>
+    <string name="pro_feature_sync">多设备云端同步 (认证 + Cloud Firestore)</string>
+    <string name="pro_feature_drills">自定义薄弱考点演练生成器 &amp; 野外套装预设</string>
+    <string name="pro_plan_monthly">月付 · $3.99/月</string>
+    <string name="pro_plan_yearly">年付 · $24.99/年</string>
+    <string name="pro_plan_best_value">超值首选</string>
+    <string name="pro_plan_lifetime">永久买断 · $44.99</string>
+    <string name="pro_restore_purchases">恢复购买</string>
+    <string name="pro_active_status">BandKey Pro 已激活</string>
+    <string name="pro_pending_status">等待 Play 商店确认购买…</string>
+    <string name="pro_billing_unavailable">离线状态下不可用 Play 计费。请使用下方的预览模式进行测试。</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">野外控制台设置</string>
+    <string name="settings_appearance_section">外观 &amp; 无障碍</string>
+    <string name="settings_theme_system">跟随系统主题</string>
+    <string name="settings_theme_light">浅色 (野外纸面)</string>
+    <string name="settings_theme_dark">深色 (机箱底盘)</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_daily_qotd">每日一题考题通知</string>
+    <string name="settings_cloud_section">可选云端同步</string>
+    <string name="settings_cloud_desc">可选使用 Google 账号登录，在多台设备间同步考试进度与天线构建。</string>
+    <string name="settings_google_signin">使用 Google 账号登录</string>
+    <string name="settings_signout">退出登录</string>
+    <string name="settings_sync_now">立即同步</string>
+    <string name="settings_sync_signed_in">已登录为 %1$s</string>
+    <string name="settings_sync_offline_mode">离线本地模式 (零强制登录)</string>
+    <string name="settings_sync_status_ok">云端同步完成</string>
+    <string name="settings_pro_preview_title">测试 / 调试 Pro 预览</string>
+    <string name="settings_pro_preview_desc">在本地切换 Pro 级别以测试 AI 导师、PDF 导出和薄弱考点演练，无需通过 Play 计费。</string>
+    <string name="settings_upgrade_pro">升级到 BandKey Pro</string>
+</resources>

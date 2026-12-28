@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">Taktisches HF-Feldhandbuch &amp; FCC-Prüfung</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">Prüfung</string>
+    <string name="nav_band_atlas">Bänder</string>
+    <string name="nav_antenna_lab">Dipol</string>
+    <string name="nav_field_log">Protokoll</string>
+    <string name="action_settings">Einstellungen</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_free_badge">FREI</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_retry">Wiederholen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_share">Teilen</string>
+
+    <!-- License Classes -->
+    <string name="class_all">Alle Klassen</string>
+    <string name="class_technician">Technician</string>
+    <string name="class_general">General</string>
+    <string name="class_extra">Extra</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">FCC-Fragenkatalog-Training</string>
+    <string name="exam_mode_full_drill">Leitner-Training</string>
+    <string name="exam_mode_schematic_only">Schaltpläne</string>
+    <string name="exam_mode_weak_topics">Schwache Themen</string>
+    <string name="exam_question_counter">Frage %1$d von %2$d</string>
+    <string name="exam_subelement_badge">%1$s · Box %2$d</string>
+    <string name="exam_inspect_schematic">Schaltplan prüfen</string>
+    <string name="exam_correct_feedback">Richtig — %1$s</string>
+    <string name="exam_incorrect_feedback">Falsch — Richtige Antwort ist %1$s</string>
+    <string name="exam_next_question">Nächste Frage</string>
+    <string name="exam_finish_session">Training beenden</string>
+    <string name="exam_restart_session">Neues Training</string>
+    <string name="exam_ai_tutor_button">Gemini HF-Tutor fragen</string>
+    <string name="exam_ai_tutor_pro_button">KI-HF-Tutor freischalten (Pro)</string>
+    <string name="exam_ai_tutor_loading">Analysiere Schaltung &amp; Ausbreitungs-Mathematik…</string>
+    <string name="exam_session_complete_title">Training beendet</string>
+    <string name="exam_session_score_summary">%1$d / %2$d richtig (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">FCC-Bestehensgrenze erreicht (74%+)</string>
+    <string name="exam_session_review_needed" formatted="false">Unterelemente unter 74% weiter trainieren</string>
+    <string name="exam_empty_weak_title">Noch keine schwachen Unterelemente</string>
+    <string name="exam_empty_weak_body">Beantworte zuerst Fragen im Leitner-Training, um Wiederholungsbedarf zu ermitteln.</string>
+    <string name="exam_start_leitner_cta">Leitner-Training starten</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">Schaltplan-Prüfer</string>
+    <string name="schematic_sheet_subtitle">Tippe auf einen Schaltungsknoten, um HF-Rolle und Reaktanz zu prüfen.</string>
+    <string name="schematic_node_role_header">Komponentenrolle</string>
+    <string name="schematic_interactive_hint">Interaktives Vektordiagramm</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">ITU / ARRL Band-Plan-Atlas</string>
+    <string name="bands_search_hint">Band oder MHz suchen (z. B. 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">Alle Modi</string>
+    <string name="bands_filter_mode_cw">CW</string>
+    <string name="bands_filter_mode_data">Daten/FT8</string>
+    <string name="bands_filter_mode_ssb">SSB</string>
+    <string name="bands_filter_mode_fm">FM/Rpt</string>
+    <string name="bands_ruler_label">Spektrumslineal (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">Anruf: %1$s MHz</string>
+    <string name="bands_power_limit">Max. Leistung: %1$d W PEP</string>
+    <string name="bands_empty_title">Keine passenden Zuteilungen</string>
+    <string name="bands_empty_body">Setze den Modusfilter oder die Frequenzsuche zurück, um alle Amateurfunkbänder anzuzeigen.</string>
+    <string name="bands_clear_filters">Filter zurücksetzen</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">Dipol- &amp; Speiseleitungs-Labor</string>
+    <string name="antenna_type_dipole">Halbwellendipol</string>
+    <string name="antenna_type_vertical">Viertelwellen-Vertikalantenne</string>
+    <string name="antenna_freq_label">Resonanzfrequenz (MHz)</string>
+    <string name="antenna_feedline_ft_label">Leitungslänge (ft)</string>
+    <string name="antenna_swr_label">Ziel-SWR (1,0 – 10,0)</string>
+    <string name="antenna_coax_label">Leitungstyp</string>
+    <string name="antenna_total_length_ft">Gesamtlänge: %1$s ft</string>
+    <string name="antenna_each_leg_ft">Jeder Schenkel: %1$s ft (%2$s m)</string>
+    <string name="antenna_wavelength_m">Freiraum-λ: %1$s m</string>
+    <string name="antenna_coax_loss_db">Gesamtdämpfung: %1$s dB</string>
+    <string name="antenna_erp_percent">Leistung am Speisepunkt: %1$s%%</string>
+    <string name="antenna_stub_ft">Viertelwellen-Koaxstichleitung: %1$s ft</string>
+    <string name="antenna_save_preset">Feld-Preset speichern</string>
+    <string name="antenna_preset_name_hint">Preset-Name (z. B. 20m POTA-Dipol)</string>
+    <string name="antenna_saved_presets_title">Gespeicherte Feldset-Presets</string>
+    <string name="antenna_presets_empty">Noch keine Dipol-Presets gespeichert. Frequenzen oben abstimmen und für den Feldeinsatz speichern.</string>
+    <string name="antenna_invalid_input">Gültige Frequenz (1,8–450 MHz), Länge und SWR eingeben.</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">Unterelement-Reife &amp; Protokoll</string>
+    <string name="log_total_attempts">Sitzungen: %1$d</string>
+    <string name="log_average_score">Durchschnitt: %1$d%%</string>
+    <string name="log_qotd_streak">Tages-Serie: %1$d</string>
+    <string name="log_weakest_section">Schwächste Unterelemente</string>
+    <string name="log_recent_sessions">Letzte Testsitzungen</string>
+    <string name="log_export_csv">CSV exportieren</string>
+    <string name="log_export_json">JSON-Backup</string>
+    <string name="log_export_pdf">PDF-Diagnose (Pro)</string>
+    <string name="log_import_json">JSON wiederherstellen</string>
+    <string name="log_share_summary">Aufschlüsselung teilen</string>
+    <string name="log_empty_history">Schließe eine Trainingssitzung ab, um Unterelement-Beherrschung und Verlauf zu verfolgen.</string>
+    <string name="log_qotd_trigger_btn">Tägliche Quiz-Benachrichtigung senden</string>
+    <string name="log_qotd_posted">Tägliche FCC-Frage des Tages in Benachrichtigungen veröffentlicht.</string>
+    <string name="log_qotd_permission_needed">Benachrichtigungen in den Systemeinstellungen erlauben, um tägliche Quiz-Aktionen zu erhalten.</string>
+    <string name="log_import_success">%1$d Lernaufzeichnungen aus JSON wiederhergestellt.</string>
+    <string name="log_import_failed">Backup-Datei ungültig oder überschreitet 512 KB Sicherheitslimit.</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">Tägliche FCC-Frage</string>
+    <string name="qotd_channel_desc">Interaktives Frage-des-Tages-Quiz mit integrierten A/B/C/D-Antwortaktionen.</string>
+    <string name="qotd_notification_title">BandKey Tägliches FCC-Quiz · %1$s</string>
+    <string name="qotd_result_correct">Richtig! Serie: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">Antwort war %1$s · %2$s</string>
+    <string name="qotd_open_app">BandKey öffnen</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">Gemini 2.5 HF-Konzept-Tutor</string>
+    <string name="ai_tutor_live_badge">Live Gemini 2.5 Flash</string>
+    <string name="ai_tutor_offline_badge">Offline-Feldkurzinfo</string>
+    <string name="ai_tutor_analogy_label">Feld-Analogie</string>
+    <string name="ai_tutor_math_label">Schritt-für-Schritt HF-Mathe</string>
+    <string name="ai_tutor_takeaway_label">Prüfungs-Schlüsselerkenntnis</string>
+    <string name="ai_tutor_mnemonic_label">Eselsbrücke</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">BandKey Pro Arbeitsbereich</string>
+    <string name="pro_subtitle">Schalte den Gemini 2.5 HF-Schaltplan-Tutor, PDF-Diagnosepakete, benutzerdefinierte Schwachstellentrainings und verschlüsselte Cloud-Synchronisierung frei.</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash strukturierter HF- &amp; Schaltplan-Tutor</string>
+    <string name="pro_feature_pdf">Druckbares PDF-Diagnosepaket &amp; Dipol-Bauplan</string>
+    <string name="pro_feature_sync">Geräteübergreifende Cloud-Synchronisierung (Auth + Cloud Firestore)</string>
+    <string name="pro_feature_drills">Benutzerdefiniertes Schwachstellen-Training &amp; Feldset-Presets</string>
+    <string name="pro_plan_monthly">Monatlich · 3,99 $/Mo.</string>
+    <string name="pro_plan_yearly">Jährlich · 24,99 $/Jahr</string>
+    <string name="pro_plan_best_value">BESTER WERT</string>
+    <string name="pro_plan_lifetime">Lebenslang · 44,99 $</string>
+    <string name="pro_restore_purchases">Käufe wiederherstellen</string>
+    <string name="pro_active_status">BandKey Pro Aktiv</string>
+    <string name="pro_pending_status">Kauf wartet auf Play Store-Bestätigung…</string>
+    <string name="pro_billing_unavailable">Play Billing offline nicht verfügbar. Verwende den Vorschaumodus unten zum Testen.</string>
+    
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Feldkonsole-Einstellungen</string>
+    <string name="settings_appearance_section">Darstellung &amp; Barrierefreiheit</string>
+    <string name="settings_theme_system">Systemdesign</string>
+    <string name="settings_theme_light">Hell (Feldpapier)</string>
+    <string name="settings_theme_dark">Dunkel (Chassis)</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_daily_qotd">Tägliche Frage-des-Tages-Benachrichtigung</string>
+    <string name="settings_cloud_section">Optionale Cloud-Synchronisierung</string>
+    <string name="settings_cloud_desc">Melde dich optional mit Google an, um Prüfungsfortschritt und Antennenbauten geräteübergreifend zu synchronisieren.</string>
+    <string name="settings_google_signin">Mit Google anmelden</string>
+    <string name="settings_signout">Abmelden</string>
+    <string name="settings_sync_now">Jetzt synchronisieren</string>
+    <string name="settings_sync_signed_in">Angemeldet als %1$s</string>
+    <string name="settings_sync_offline_mode">Lokaler Offline-Modus (Keine Zwangsanmeldung)</string>
+    <string name="settings_sync_status_ok">Cloud-Synchronisierung abgeschlossen</string>
+    <string name="settings_pro_preview_title">Pro-Vorschau testen / debuggen</string>
+    <string name="settings_pro_preview_desc">Pro-Stufe lokal umschalten, um KI-Tutor, PDF-Export und Schwachstellentrainings ohne Play Billing zu testen.</string>
+    <string name="settings_upgrade_pro">Auf BandKey Pro upgraden</string>
+</resources>

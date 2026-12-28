@@ -1,0 +1,15 @@
+Supera gli esami da radioamatore FCC (Technician, General, Extra) ovunque, anche offline sul campo. BandKey unisce quiz d'esame offline con schemi circuitali vettoriali interattivi, un righello spettrale per bande da 160m a 70cm e un laboratorio per dipoli e linee coassiali.
+
+FUNZIONALITÀ GRATUITE (100% OFFLINE, SENZA ADS, NESSUN LOGIN)
+• Esercitazioni d'esame: Sistema Leitner adattivo per i sottoelementi deboli.
+• Ispettore Schemi Vettoriali: Tocca i componenti nei filtri RLC, accordatori Pi-match e accoppiatori SWR.
+• Atlante Band-Plan ITU / ARRL: Esplora lo spettro da 160m a 70cm filtrando per classe o modo (CW, FT8, SSB, FM).
+• Laboratorio Dipoli &amp; Coassiali: Calcola le lunghezze dei dipoli a mezz'onda, l'attenuazione dei cavi e il ROS.
+• Quiz Giornaliero FCC: Rispondi direttamente dalle notifiche Android.
+
+BANDKEY PRO
+• Tutor di concetti RF Gemini 2.5 Flash &amp; matematica passo-passo.
+• Pacchetti diagnostici PDF stampabili.
+• Sincronizzazione cloud opzionale e quiz mirati per argomenti deboli.
+
+Sviluppato da Northfield Software LTD senza pubblicità né tracciamento.

@@ -1,0 +1,16 @@
+Master your FCC Technician, General, and Extra amateur radio license exams anywhere — even off-grid in the field. BandKey pairs offline NCVEC exam drills with interactive vector circuit schematics, a 160m–70cm band-plan spectrum ruler, and a live dipole & coax loss workbench.
+
+KEY FREE FEATURES (100% OFFLINE, ZERO ADS, NO SIGN-UP WALL)
+• Technician, General & Extra Question Drills: Adaptive Leitner weak-subelement weighting surfaces topics that need practice.
+• Interactive Vector Schematic Inspector: Tap components inside RLC filters, Pi-match tuners, NPN common-emitter stages, diode bridges, low-pass filters, and SWR directional couplers.
+• ITU / ARRL Band-Plan Spectrum Ruler: Scrub across 160m through 70cm, filter by license class or operating mode (CW, FT8/Data, SSB, FM), and inspect calling frequencies & PEP power limits.
+• Half-Wave Dipole & Coax Loss Lab: Compute 468/f_MHz dipole leg lengths, quarter-wave verticals, coax velocity-factor stubs, and SWR mismatch ERP across RG-58, RG-8X, RG-213, LMR-400, and 450-ohm ladder line.
+• Daily FCC Question-of-the-Day Notification: Answer A, B, C, or D directly inside Android notification actions to build your daily study streak.
+• Portable Backups: Export plain-text breakdowns, CSV spreadsheets, and JSON study backups anytime.
+
+BANDKEY PRO WORKBENCH (OPTIONAL UPGRADE)
+• Gemini 2.5 Flash RF Concept Tutor: Step-by-step Ohm/decibel math, intuitive field analogies, and memory hooks for missed circuit & propagation questions.
+• Printable PDF Diagnostic Packet: Export exam readiness & dipole build sheets to share or print.
+• Custom Weak-Topic Drills & Cloud Sync: Focus exclusively on subelements below 74% and sync progress across devices via optional Google Sign-In.
+
+Built by Northfield Software LTD with zero ads and zero tracking SDKs.

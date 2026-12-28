@@ -1,0 +1,1 @@
+Initial v1.0.0 release of BandKey: offline FCC Technician, General & Extra exam drills, interactive vector schematic inspector, 160m-70cm band-plan spectrum ruler, dipole & coax SWR calculator, and Daily Question-of-the-Day notification actions.

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">Manuale RF Tattico &amp; Esame FCC</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">Esame</string>
+    <string name="nav_band_atlas">Bande</string>
+    <string name="nav_antenna_lab">Dipolo</string>
+    <string name="nav_field_log">Registro</string>
+    <string name="action_settings">Impostazioni</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_free_badge">GRATIS</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_retry">Riprova</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_save">Salva</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_share">Condividi</string>
+
+    <!-- License Classes -->
+    <string name="class_all">Tutte le Classi</string>
+    <string name="class_technician">Technician</string>
+    <string name="class_general">General</string>
+    <string name="class_extra">Extra</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">Esercitazione Quiz FCC</string>
+    <string name="exam_mode_full_drill">Allenamento Leitner</string>
+    <string name="exam_mode_schematic_only">Schemi</string>
+    <string name="exam_mode_weak_topics">Argomenti Deboli</string>
+    <string name="exam_question_counter">Domanda %1$d di %2$d</string>
+    <string name="exam_subelement_badge">%1$s · Box %2$d</string>
+    <string name="exam_inspect_schematic">Ispeziona Schema</string>
+    <string name="exam_correct_feedback">Corretto — %1$s</string>
+    <string name="exam_incorrect_feedback">Errato — La risposta corretta è %1$s</string>
+    <string name="exam_next_question">Domanda Successiva</string>
+    <string name="exam_finish_session">Termina Esercitazione</string>
+    <string name="exam_restart_session">Nuova Esercitazione</string>
+    <string name="exam_ai_tutor_button">Chiedi al Tutor RF Gemini</string>
+    <string name="exam_ai_tutor_pro_button">Sblocca Tutor RF AI (Pro)</string>
+    <string name="exam_ai_tutor_loading">Analisi circuito &amp; matematica di propagazione…</string>
+    <string name="exam_session_complete_title">Esercitazione Completata</string>
+    <string name="exam_session_score_summary">%1$d / %2$d corrette (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">Soglia Superamento FCC Raggiunta (74%+)</string>
+    <string name="exam_session_review_needed" formatted="false">Continua a esercitarti sui sottoelementi sotto il 74%</string>
+    <string name="exam_empty_weak_title">Nessun Sottoelemento Debole</string>
+    <string name="exam_empty_weak_body">Rispondi prima alle domande nell'allenamento Leitner per identificare le aree di miglioramento.</string>
+    <string name="exam_start_leitner_cta">Avvia Allenamento Leitner</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">Ispettore Schemi</string>
+    <string name="schematic_sheet_subtitle">Tocca un nodo del circuito per ispezionare il ruolo RF e la reattanza.</string>
+    <string name="schematic_node_role_header">Ruolo Componente</string>
+    <string name="schematic_interactive_hint">Diagramma Vettoriale Interattivo</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">Atlante Band-Plan ITU / ARRL</string>
+    <string name="bands_search_hint">Cerca banda o MHz (es. 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">Tutti i Modi</string>
+    <string name="bands_filter_mode_cw">CW</string>
+    <string name="bands_filter_mode_data">Dati/FT8</string>
+    <string name="bands_filter_mode_ssb">SSB</string>
+    <string name="bands_filter_mode_fm">FM/Rpt</string>
+    <string name="bands_ruler_label">Righello Spettrale (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">Chiamata: %1$s MHz</string>
+    <string name="bands_power_limit">Potenza Massima: %1$d W PEP</string>
+    <string name="bands_empty_title">Nessuna Allocazione Corrispondente</string>
+    <string name="bands_empty_body">Annulla il filtro di modo o la ricerca di frequenza per visualizzare tutte le bande amatoriali.</string>
+    <string name="bands_clear_filters">Ripristina Filtri</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">Laboratorio Dipolo &amp; Linea</string>
+    <string name="antenna_type_dipole">Dipolo a Mezza Onda</string>
+    <string name="antenna_type_vertical">Verticale a Quarto d'Onda</string>
+    <string name="antenna_freq_label">Frequenza di Risonanza (MHz)</string>
+    <string name="antenna_feedline_ft_label">Lunghezza Linea (ft)</string>
+    <string name="antenna_swr_label">SWR Obiettivo (1,0 – 10,0)</string>
+    <string name="antenna_coax_label">Tipo di Linea</string>
+    <string name="antenna_total_length_ft">Lunghezza Totale: %1$s ft</string>
+    <string name="antenna_each_leg_ft">Ciascun Braccio: %1$s ft (%2$s m)</string>
+    <string name="antenna_wavelength_m">Spazio Libero λ: %1$s m</string>
+    <string name="antenna_coax_loss_db">Attenuazione Totale: %1$s dB</string>
+    <string name="antenna_erp_percent">Potenza al Punto di Alimentazione: %1$s%%</string>
+    <string name="antenna_stub_ft">Stub Coassiale Quarto d'Onda: %1$s ft</string>
+    <string name="antenna_save_preset">Salva Preimpostazione</string>
+    <string name="antenna_preset_name_hint">Etichetta (es. Dipolo POTA 20m)</string>
+    <string name="antenna_saved_presets_title">Preset Kit da Campo Salvati</string>
+    <string name="antenna_presets_empty">Nessun preset di dipolo salvato. Sintonizza una frequenza sopra e salvala per l'uso sul campo.</string>
+    <string name="antenna_invalid_input">Inserisci frequenza valida (1,8–450 MHz), lunghezza e SWR.</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">Preparazione &amp; Registro Sottoelementi</string>
+    <string name="log_total_attempts">Sessioni: %1$d</string>
+    <string name="log_average_score">Media: %1$d%%</string>
+    <string name="log_qotd_streak">Serie Giornaliera: %1$d</string>
+    <string name="log_weakest_section">Sottoelementi Più Deboli</string>
+    <string name="log_recent_sessions">Sessioni Recenti</string>
+    <string name="log_export_csv">Esporta CSV</string>
+    <string name="log_export_json">Backup JSON</string>
+    <string name="log_export_pdf">Diagnostica PDF (Pro)</string>
+    <string name="log_import_json">Ripristina JSON</string>
+    <string name="log_share_summary">Condividi Riepilogo</string>
+    <string name="log_empty_history">Completa una sessione di quiz per tracciare la padronanza dei sottoelementi.</string>
+    <string name="log_qotd_trigger_btn">Invia Notifica Quiz Giornaliero</string>
+    <string name="log_qotd_posted">Domanda FCC del giorno pubblicata nelle notifiche.</string>
+    <string name="log_qotd_permission_needed">Consenti le notifiche nelle impostazioni di sistema per ricevere le azioni del quiz.</string>
+    <string name="log_import_success">Ripristinati %1$d record di studio da JSON.</string>
+    <string name="log_import_failed">File di backup non valido o superiore al limite di 512 KB.</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">Domanda FCC Giornaliera</string>
+    <string name="qotd_channel_desc">Quiz interattivo del giorno con azioni di risposta A/B/C/D integrate.</string>
+    <string name="qotd_notification_title">Quiz FCC Giornaliero BandKey · %1$s</string>
+    <string name="qotd_result_correct">Corretto! Serie: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">La risposta era %1$s · %2$s</string>
+    <string name="qotd_open_app">Apri BandKey</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">Tutor Concetti RF Gemini 2.5</string>
+    <string name="ai_tutor_live_badge">Live Gemini 2.5 Flash</string>
+    <string name="ai_tutor_offline_badge">Briefing da Campo Offline</string>
+    <string name="ai_tutor_analogy_label">Analogia da Campo</string>
+    <string name="ai_tutor_math_label">Matematica RF Passo-Passo</string>
+    <string name="ai_tutor_takeaway_label">Concetto Chiave Esame</string>
+    <string name="ai_tutor_mnemonic_label">Ausilio alla Memoria</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">Workbench BandKey Pro</string>
+    <string name="pro_subtitle">Sblocca il tutor di circuiti RF Gemini 2.5, pacchetti diagnostici PDF, quiz personalizzati su argomenti deboli e sincronizzazione cloud.</string>
+    <string name="pro_feature_ai">Tutor strutturato schemi &amp; RF Gemini 2.5 Flash</string>
+    <string name="pro_feature_pdf">Pacchetto diagnostico PDF stampabile &amp; foglio dipolo</string>
+    <string name="pro_feature_sync">Sincronizzazione cloud multi-dispositivo (Auth + Cloud Firestore)</string>
+    <string name="pro_feature_drills">Generatore quiz deboli personalizzati &amp; preset kit da campo</string>
+    <string name="pro_plan_monthly">Mensile · 3,99 $/mese</string>
+    <string name="pro_plan_yearly">Annuale · 24,99 $/anno</string>
+    <string name="pro_plan_best_value">MIGLIOR VALORE</string>
+    <string name="pro_plan_lifetime">A Vita · 44,99 $</string>
+    <string name="pro_restore_purchases">Ripristina Acquisti</string>
+    <string name="pro_active_status">BandKey Pro Attivo</string>
+    <string name="pro_pending_status">Acquisto in attesa di conferma da Play Store…</string>
+    <string name="pro_billing_unavailable">Play Billing non disponibile offline. Usa la modalità anteprima sotto per testare.</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">Impostazioni Console</string>
+    <string name="settings_appearance_section">Aspetto &amp; Accessibilità</string>
+    <string name="settings_theme_system">Tema di Sistema</string>
+    <string name="settings_theme_light">Chiaro (Carta da Campo)</string>
+    <string name="settings_theme_dark">Scuro (Chassis)</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_daily_qotd">Notifica Domanda del Giorno</string>
+    <string name="settings_cloud_section">Sincronizzazione Cloud Opzionale</string>
+    <string name="settings_cloud_desc">Accedi facoltativamente con Google per sincronizzare i progressi d'esame e le antenne tra dispositivi.</string>
+    <string name="settings_google_signin">Accedi con Google</string>
+    <string name="settings_signout">Esci</string>
+    <string name="settings_sync_now">Sincronizza Ora</string>
+    <string name="settings_sync_signed_in">Accesso effettuato come %1$s</string>
+    <string name="settings_sync_offline_mode">Modale Locale Offline (Nessun Login Forzato)</string>
+    <string name="settings_sync_status_ok">Sincronizzazione cloud completata</string>
+    <string name="settings_pro_preview_title">Test / Debug Anteprima Pro</string>
+    <string name="settings_pro_preview_desc">Attiva localmente il livello Pro per testare il Tutor AI, l'export PDF e i quiz mirati senza Play Billing.</string>
+    <string name="settings_upgrade_pro">Passa a BandKey Pro</string>
+</resources>

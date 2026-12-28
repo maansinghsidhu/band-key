@@ -1,0 +1,1 @@
+Version initiale v1.0.0 de BandKey : entraînements hors ligne FCC Technician, General et Extra, inspecteur de schémas vectoriels, règle de spectre de 160m à 70cm, calculatrice de dipôle et ROS, et notifications quotidiennes.

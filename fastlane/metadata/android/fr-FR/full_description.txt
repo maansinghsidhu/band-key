@@ -1,0 +1,11 @@
+BandKey est le manuel tactique ultime pour radioamateurs et application de préparation aux examens FCC (Technician, General et Extra), conçu avec une philosophie 100 % hors ligne, zéro publicité et zéro traqueur par Northfield Software LTD.
+
+FONCTIONNALITÉS CLÉS :
+• Entraînement aux questions FCC : Répétition espacée Leitner couvrant tous les concepts NCVEC du domaine public et les questions schématiques.
+• Inspecteur de schémas interactif : Schémas vectoriels RLC, coupleurs et filtres avec nœuds interactifs pour inspecter les rôles des composants.
+• Atlas des bandes ITU et ARRL : Règle de spectre tactile de 160m à 70cm filtrable par classe de licence, mode (CW, FT8, SSB, FM) et recherche de fréquence.
+• Laboratoire de dipôles et lignes : Calculateur précis de géométrie pour dipôles et verticales, pertes de câbles coaxiaux (RG-8X, LMR-400) et adaptation d'impédance ROS.
+• Notifications de question quotidienne : Répondez aux questions FCC directement depuis le volet de notification Android.
+• Sauvegardes portables : Exportez vos journaux de contacts et votre progression d'étude en CSV, JSON et texte brut.
+
+Passez à BandKey Pro pour débloquer le tuteur RF Gemini AI, les paquets de diagnostic PDF imprimables, la synchronisation cloud Google et la génération illimitée de points faibles.

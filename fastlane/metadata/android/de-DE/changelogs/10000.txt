@@ -1,0 +1,1 @@
+Erste Version v1.0.0 von BandKey: Offline-Prüfungstrainings für Amateurfunk, interaktiver Vektorschaltplan-Prüfer, Band-Plan-Spektrumslineal, Dipol- &amp; SWR-Rechner sowie tägliche Quiz-Benachrichtigungen.

@@ -1,0 +1,15 @@
+FCC amatör telsiz sınavlarınızı (Technician, General, Extra) her yerde — sahada dahi çevrimdışı olarak geçin. BandKey, çevrimdışı NCVEC sınav çalışmalarını interaktif vektör devre şemaları, 160m–70cm bant planı spektrum cetveli ve canlı dipol &amp; koaksiyel laboratuvarı ile birleştirir.
+
+TEMEL ÖZELLİKLER (%100 ÇEVRİMDIŞI, REKLAMSIZ, GİRİŞ ZORUNLULUĞU YOK)
+• Sınav Çalışmaları: Adaptif Leitner sistemiyle zayıf alt unsurlara odaklanın.
+• İnteraktif Vektör Şema Denetleyicisi: RLC filtreleri, Pi-match tunerler ve SWR kuplörlerindeki bileşenleri inceleyin.
+• ITU / ARRL Bant Planı Spektrum Cetveli: 160m'den 70cm'ye kadar frekansları sınıf veya moda göre filtreleyin.
+• Dipol &amp; Koaksiyel Hattı Laboratuvarı: Yarım dalga dipol uzunluklarını, hat kaybını ve SWR uyumsuzluk ERP hesaplamalarını yapın.
+• Günlük FCC Soru Bildirimi: Doğrudan bildirim panelinden A/B/C/D şıklarını yanıtlayın.
+
+BANDKEY PRO
+• Gemini 2.5 Flash RF Konsept Eğitmeni &amp; adım adım RF matematiği.
+• Yazdırılabilir PDF tanılama paketleri.
+• İsteğe bağlı bulut senkronizasyonu ve özel zayıf konu çalışmaları.
+
+Northfield Software LTD tarafından reklam ve izleme SDK'ları olmadan geliştirilmiştir.

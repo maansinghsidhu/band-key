@@ -1,0 +1,1 @@
+Lanzamiento inicial v1.0.0 de BandKey: prácticas sin conexión para exámenes FCC Technician, General y Extra, inspector de esquemas vectoriales, regla de espectro de bandas de 160m a 70cm, calculadora de dipolos y ROE, y notificaciones de preguntas diarias.

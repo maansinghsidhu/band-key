@@ -1,0 +1,1 @@
+Lançamento inicial v1.0.0 do BandKey: simulados offline FCC Technician, General e Extra, inspetor de esquemas vetoriais, régua de espectro de 160m a 70cm, calculadora de dipolos e ROE, e notificações diárias.

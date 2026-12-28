@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">戦術RFフィールドマニュアル &amp; FCC試験</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">試験</string>
+    <string name="nav_band_atlas">バンド</string>
+    <string name="nav_antenna_lab">ダイポール</string>
+    <string name="nav_field_log">ログ</string>
+    <string name="action_settings">設定</string>
+    <string name="action_pro_badge">PRO</string>
+    <string name="action_free_badge">無料</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+    <string name="action_delete">削除</string>
+    <string name="action_share">共有</string>
+
+    <!-- License Classes -->
+    <string name="class_all">全級</string>
+    <string name="class_technician">テクニシャン級</string>
+    <string name="class_general">一般級</string>
+    <string name="class_extra">上級</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">FCC問題プール ドリル</string>
+    <string name="exam_mode_full_drill">ライトナー ドリル</string>
+    <string name="exam_mode_schematic_only">回路図</string>
+    <string name="exam_mode_weak_topics">弱点克服</string>
+    <string name="exam_question_counter">問 %1$d / %2$d</string>
+    <string name="exam_subelement_badge">%1$s · ボックス %2$d</string>
+    <string name="exam_inspect_schematic">回路図を検査</string>
+    <string name="exam_correct_feedback">正解 — %1$s</string>
+    <string name="exam_incorrect_feedback">不正解 — 正解は %1$s です</string>
+    <string name="exam_next_question">次の問題</string>
+    <string name="exam_finish_session">ドリルを終了</string>
+    <string name="exam_restart_session">新しいドリル</string>
+    <string name="exam_ai_tutor_button">Gemini RFチューターに質問</string>
+    <string name="exam_ai_tutor_pro_button">AI RFチューターを解除 (Pro)</string>
+    <string name="exam_ai_tutor_loading">回路と電波伝搬の数式を分析中…</string>
+    <string name="exam_session_complete_title">ドリル完了</string>
+    <string name="exam_session_score_summary">%1$d / %2$d 正解 (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">FCC合格基準達成 (74%以上)</string>
+    <string name="exam_session_review_needed" formatted="false">74%未満のサブエレメントを要復習</string>
+    <string name="exam_empty_weak_title">弱点サブエレメントはありません</string>
+    <string name="exam_empty_weak_body">まずライトナー ドリルで問題に解答し、復習が必要なサブエレメントを特定してください。</string>
+    <string name="exam_start_leitner_cta">ライトナー ドリルを開始</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">回路図インスペクター</string>
+    <string name="schematic_sheet_subtitle">下の回路ノードをタップして、RFでの役割とリアクタンス動作を確認します。</string>
+    <string name="schematic_node_role_header">コンポーネントの役割</string>
+    <string name="schematic_interactive_hint">インタラクティブ ベクター図</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">ITU / ARRL バンドプラン アトラス</string>
+    <string name="bands_search_hint">バンドまたはMHzで検索 (例: 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">すべてのモード</string>
+    <string name="bands_filter_mode_cw">CW</string>
+    <string name="bands_filter_mode_data">データ/FT8</string>
+    <string name="bands_filter_mode_ssb">SSB</string>
+    <string name="bands_filter_mode_fm">FM/中継</string>
+    <string name="bands_ruler_label">スペクトラム ルーラー (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">呼出周波数: %1$s MHz</string>
+    <string name="bands_power_limit">最大空中線電力: %1$d W PEP</string>
+    <string name="bands_empty_title">一致する割り当てがありません</string>
+    <string name="bands_empty_body">モードフィルターまたは周波数検索をクリアして、すべてのアマチュアバンドを表示してください。</string>
+    <string name="bands_clear_filters">フィルターをリセット</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">ダイポール &amp; 給電線ラボ</string>
+    <string name="antenna_type_dipole">半波長ダイポール</string>
+    <string name="antenna_type_vertical">1/4波長垂直</string>
+    <string name="antenna_freq_label">共振周波数 (MHz)</string>
+    <string name="antenna_feedline_ft_label">給電線長 (フィート)</string>
+    <string name="antenna_swr_label">目標 SWR (1.0 – 10.0)</string>
+    <string name="antenna_coax_label">給電線の種類</string>
+    <string name="antenna_total_length_ft">全長: %1$s フィート</string>
+    <string name="antenna_each_leg_ft">各レグ: %1$s フィート (%2$s m)</string>
+    <string name="antenna_wavelength_m">自由空間波長 λ: %1$s m</string>
+    <string name="antenna_coax_loss_db">総損失: %1$s dB</string>
+    <string name="antenna_erp_percent">給電点電力: %1$s%%</string>
+    <string name="antenna_stub_ft">1/4波長同軸スタブ: %1$s フィート</string>
+    <string name="antenna_save_preset">フィールドプリセットを保存</string>
+    <string name="antenna_preset_name_hint">プリセット名 (例: 20m POTAダイポール)</string>
+    <string name="antenna_saved_presets_title">保存されたフィールドキットプリセット</string>
+    <string name="antenna_presets_empty">保存されたダイポールプリセットはありません。上の周波数をチューニングしてフィールド用に保存してください。</string>
+    <string name="antenna_invalid_input">有効な周波数 (1.8〜450 MHz)、長さ、SWRを入力してください。</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">サブエレメント習得度 &amp; ログ</string>
+    <string name="log_total_attempts">セッション数: %1$d</string>
+    <string name="log_average_score">平均スコア: %1$d%%</string>
+    <string name="log_qotd_streak">連続正解: %1$d</string>
+    <string name="log_weakest_section">最も弱いサブエレメント</string>
+    <string name="log_recent_sessions">最近の模擬セッション</string>
+    <string name="log_export_csv">CSVエクスポート</string>
+    <string name="log_export_json">JSONバックアップ</string>
+    <string name="log_export_pdf">PDF診断 (Pro)</string>
+    <string name="log_import_json">JSON復元</string>
+    <string name="log_share_summary">内訳を共有</string>
+    <string name="log_empty_history">ドリルセッションを完了して、サブエレメントの習得度とスコア履歴を追跡しましょう。</string>
+    <string name="log_qotd_trigger_btn">今日のクイズ通知を送信</string>
+    <string name="log_qotd_posted">今日のFCC問題が通知に投稿されました。</string>
+    <string name="log_qotd_permission_needed">今日のクイズアクションを受け取るには、システム設定で通知を許可してください。</string>
+    <string name="log_import_success">JSONから %1$d 件の学習記録を復元しました。</string>
+    <string name="log_import_failed">バックアップファイルが無効であるか、512 KBの安全制限を超えています。</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">今日のFCC問題</string>
+    <string name="qotd_channel_desc">インラインのA/B/C/D解答アクション付きの毎日のクイズ。</string>
+    <string name="qotd_notification_title">BandKey 今日のFCCクイズ · %1$s</string>
+    <string name="qotd_result_correct">正解！ 連続: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">正解は %1$s でした · %2$s</string>
+    <string name="qotd_open_app">BandKeyを開く</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">Gemini 2.5 RFコンセプトチューター</string>
+    <string name="ai_tutor_live_badge">ライブ Gemini 2.5 Flash</string>
+    <string name="ai_tutor_offline_badge">オフラインフィールドブリーフ</string>
+    <string name="ai_tutor_analogy_label">フィールドのたとえ</string>
+    <string name="ai_tutor_math_label">ステップバイステップのRF数学</string>
+    <string name="ai_tutor_takeaway_label">試験の重要ポイント</string>
+    <string name="ai_tutor_mnemonic_label">記憶のコツ</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">BandKey Pro ワークベンチ</string>
+    <string name="pro_subtitle">Gemini 2.5 RF回路図チューター、PDF診断パケット、カスタム弱点克服ドリル、暗号化マルチデバイスクラウド同期を解除します。</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash 構造化RF &amp; 回路図チューター</string>
+    <string name="pro_feature_pdf">印刷可能なPDF診断パケット &amp; ダイポールビルドシート</string>
+    <string name="pro_feature_sync">マルチデバイスクラウド同期 (認証 + Cloud Firestore)</string>
+    <string name="pro_feature_drills">カスタム弱点克服ドリルジェネレーター &amp; フィールドキットプリセット</string>
+    <string name="pro_plan_monthly">月額 · $3.99/月</string>
+    <string name="pro_plan_yearly">年額 · $24.99/年</string>
+    <string name="pro_plan_best_value">一番お得</string>
+    <string name="pro_plan_lifetime">買い切り · $44.99</string>
+    <string name="pro_restore_purchases">購入を復元</string>
+    <string name="pro_active_status">BandKey Pro 有効</string>
+    <string name="pro_pending_status">Playストアの確認を待っています…</string>
+    <string name="pro_billing_unavailable">オフライン時はPlay請求を利用できません。テストには下のプレビューモードを使用してください。</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">フィールドコンソール設定</string>
+    <string name="settings_appearance_section">外観 &amp; アクセシビリティ</string>
+    <string name="settings_theme_system">システムテーマ</string>
+    <string name="settings_theme_light">ライト (フィールドペーパー)</string>
+    <string name="settings_theme_dark">ダーク (ベンチシャーシ)</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_daily_qotd">今日の問題通知</string>
+    <string name="settings_cloud_section">オプションのクラウド同期</string>
+    <string name="settings_cloud_desc">Googleで任意にサインインして、デバイス間で試験の進捗とアンテナビルドを同期します。</string>
+    <string name="settings_google_signin">Googleでサインイン</string>
+    <string name="settings_signout">サインアウト</string>
+    <string name="settings_sync_now">今すぐ同期</string>
+    <string name="settings_sync_signed_in">%1$s としてサインイン中</string>
+    <string name="settings_sync_offline_mode">オフラインローカルモード (強制ログインなし)</string>
+    <string name="settings_sync_status_ok">クラウド同期完了</string>
+    <string name="settings_pro_preview_title">Proプレビューのテスト / デバッグ</string>
+    <string name="settings_pro_preview_desc">Play請求なしでAIチューター、PDFエクスポート、弱点克服ドリルをテストするためにローカルでPro階層を切り替えます。</string>
+    <string name="settings_upgrade_pro">BandKey Proにアップグレード</string>
+</resources>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BandKey</string>
+    <string name="app_tagline">टेक्टिकल आरएफ फील्ड मैनुअल और FCC परीक्षा</string>
+
+    <!-- Navigation & Mode Switcher -->
+    <string name="nav_exam_drill">परीक्षा</string>
+    <string name="nav_band_atlas">बैंड्स</string>
+    <string name="nav_antenna_lab">डाइपोल</string>
+    <string name="nav_field_log">लॉग</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_pro_badge">प्रो</string>
+    <string name="action_free_badge">फ्री</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_retry">पुनः प्रयास</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_share">साझा करें</string>
+
+    <!-- License Classes -->
+    <string name="class_all">सभी श्रेणियां</string>
+    <string name="class_technician">टेक्नीशियन</string>
+    <string name="class_general">जनरल</string>
+    <string name="class_extra">एक्स्ट्रा</string>
+
+    <!-- Exam Drill Screen -->
+    <string name="exam_header_title">FCC प्रश्न पूल ड्रिल</string>
+    <string name="exam_mode_full_drill">नെയ്तनेर ड्रिल</string>
+    <string name="exam_mode_schematic_only">स्कीमैटिक्स</string>
+    <string name="exam_mode_weak_topics">कमजोर विषय</string>
+    <string name="exam_question_counter">प्रश्न %1$d / %2$d</string>
+    <string name="exam_subelement_badge">%1$s · बॉक्स %2$d</string>
+    <string name="exam_inspect_schematic">स्कीमैटिक जांचें</string>
+    <string name="exam_correct_feedback">सही — %1$s</string>
+    <string name="exam_incorrect_feedback">गलत — सही उत्तर %1$s है</string>
+    <string name="exam_next_question">अगला प्रश्न</string>
+    <string name="exam_finish_session">ड्रिल समाप्त करें</string>
+    <string name="exam_restart_session">नई ड्रिल</string>
+    <string name="exam_ai_tutor_button">जेमिनी आरएफ ट्यूटर से पूछें</string>
+    <string name="exam_ai_tutor_pro_button">AI RF ट्यूटर अनलॉक करें (प्रो)</string>
+    <string name="exam_ai_tutor_loading">सर्किट और प्रसार गणित का विश्लेषण हो रहा है…</string>
+    <string name="exam_session_complete_title">ड्रिल पूर्ण</string>
+    <string name="exam_session_score_summary">%1$d / %2$d सही (%3$d%%)</string>
+    <string name="exam_session_passed" formatted="false">FCC पास सीमा पूरी (74%+)</string>
+    <string name="exam_session_review_needed" formatted="false">74% से कम उप-तत्वों का अभ्यास जारी रखें</string>
+    <string name="exam_empty_weak_title">अभी कोई कमजोर उप-तत्व नहीं</string>
+    <string name="exam_empty_weak_body">समीक्षा की आवश्यकता वाले उप-तत्वों की पहचान के लिए पहले नെയ്तनेर ड्रिल में प्रश्नों के उत्तर दें।</string>
+    <string name="exam_start_leitner_cta">नെയ്तनेर ड्रिल शुरू करें</string>
+
+    <!-- Schematic Inspector Sheet -->
+    <string name="schematic_sheet_title">स्कीमैटिक इंस्पेक्टर</string>
+    <string name="schematic_sheet_subtitle">RF भूमिका और प्रतिघात व्यवहार की जांच के लिए नीचे दिए गए सर्किट नोड पर टैप करें।</string>
+    <string name="schematic_node_role_header">घटक भूमिका</string>
+    <string name="schematic_interactive_hint">इंटरैक्टिव वेक्टर आरेख</string>
+
+    <!-- Band Atlas Screen -->
+    <string name="bands_header_title">ITU / ARRL बैंड-प्लान एटलस</string>
+    <string name="bands_search_hint">बैंड या MHz खोजें (उदा. 40m, 14.074)</string>
+    <string name="bands_filter_mode_all">सभी मोड</string>
+    <string name="bands_filter_mode_cw">CW</string>
+    <string name="bands_filter_mode_data">डेटा/FT8</string>
+    <string name="bands_filter_mode_ssb">SSB</string>
+    <string name="bands_filter_mode_fm">FM/Rpt</string>
+    <string name="bands_ruler_label">स्पेक्ट्रम रूलर (160m – 70cm)</string>
+    <string name="bands_selected_range">%1$s · %2$s – %3$s MHz</string>
+    <string name="bands_calling_freq">कॉरिंग: %1$s MHz</string>
+    <string name="bands_power_limit">अधिकतम पावर: %1$d W PEP</string>
+    <string name="bands_empty_title">कोई मेल खाने वाला आवंटन नहीं</string>
+    <string name="bands_empty_body">सभी शौकिया बैंड देखने के लिए अपना मोड फ़िल्टर या आवृत्ति खोज साफ़ करें।</string>
+    <string name="bands_clear_filters">फ़िल्टर रीसेट करें</string>
+
+    <!-- Antenna Lab Screen -->
+    <string name="antenna_header_title">डाइपोल और फीडलाइन लैब</string>
+    <string name="antenna_type_dipole">हाफ-वेव डाइपोल</string>
+    <string name="antenna_type_vertical">क्वार्टर-वेव वर्टिकल</string>
+    <string name="antenna_freq_label">अनुनादी आवृत्ति (MHz)</string>
+    <string name="antenna_feedline_ft_label">फीडलाइन लंबाई (ft)</string>
+    <string name="antenna_swr_label">लक्ष्य SWR (1.0 – 10.0)</string>
+    <string name="antenna_coax_label">फीडलाइन प्रकार</string>
+    <string name="antenna_total_length_ft">कुल लंबाई: %1$s ft</string>
+    <string name="antenna_each_leg_ft">प्रत्येक भुजा: %1$s ft (%2$s m)</string>
+    <string name="antenna_wavelength_m">मुक्त-अंतरिक्ष λ: %1$s m</string>
+    <string name="antenna_coax_loss_db">कुल हानि: %1$s dB</string>
+    <string name="antenna_erp_percent">फीडपॉइंट पर पावर: %1$s%%</string>
+    <string name="antenna_stub_ft">क्वार्टर-वेव कोएक्स स्टब: %1$s ft</string>
+    <string name="antenna_save_preset">फील्ड प्रीसेट सहेजें</string>
+    <string name="antenna_preset_name_hint">प्रीसेट लेबल (उदा. 20m POTA डाइपोल)</string>
+    <string name="antenna_saved_presets_title">सहेजे गए फील्ड किट प्रीसेट</string>
+    <string name="antenna_presets_empty">अभी तक कोई डाइपोल प्रीसेट नहीं सहेजा गया। ऊपर आवृत्ति ट्यून करें और फील्ड उपयोग के लिए सहेजें।</string>
+    <string name="antenna_invalid_input">मान्य आवृत्ति (1.8–450 MHz), लंबाई और SWR दर्ज करें।</string>
+
+    <!-- Field Log & Readiness Screen -->
+    <string name="log_header_title">उप-तत्व तत्परता और लॉग</string>
+    <string name="log_total_attempts">सत्र: %1$d</string>
+    <string name="log_average_score">औसत स्कोर: %1$d%%</string>
+    <string name="log_qotd_streak">QOTD स्ट्रीक: %1$d</string>
+    <string name="log_weakest_section">सबसे कमजोर उप-तत्व</string>
+    <string name="log_recent_sessions">हाल के मॉक सत्र</string>
+    <string name="log_export_csv">CSV निर्यात करें</string>
+    <string name="log_export_json">JSON बैकअप</string>
+    <string name="log_export_pdf">PDF डायग्नोस्टिक (प्रो)</string>
+    <string name="log_import_json">JSON पुनर्स्थापित करें</string>
+    <string name="log_share_summary">विवरण साझा करें</string>
+    <string name="log_empty_history">उप-तत्व महारत और स्कोर इतिहास ट्रैक करने के लिए एक ड्रिल सत्र पूरा करें।</string>
+    <string name="log_qotd_trigger_btn">दैनिक क्विज़ सूचना भेजें</string>
+    <string name="log_qotd_posted">दैनिक FCC प्रश्न-ऑफ-द-डे सूचनाओं में पोस्ट किया गया।</string>
+    <string name="log_qotd_permission_needed">दैनिक क्विज़ क्रियाएं प्राप्त करने के लिए सिस्टम सेटिंग्स में सूचनाओं की अनुमति दें।</string>
+    <string name="log_import_success">JSON से %1$d अध्ययन रिकॉर्ड पुनर्स्थापित किए गए।</string>
+    <string name="log_import_failed">बैकअप फ़ाइल अमान्य है या 512 KB सुरक्षा सीमा से अधिक है।</string>
+
+    <!-- Daily QOTD Notification -->
+    <string name="qotd_channel_name">दैनिक FCC प्रश्न</string>
+    <string name="qotd_channel_desc">इनलाइन A/B/C/D उत्तर क्रियाओं के साथ इंटरैक्टिव प्रश्न-ऑफ-द-डे क्विज़।</string>
+    <string name="qotd_notification_title">BandKey दैनिक FCC क्विज़ · %1$s</string>
+    <string name="qotd_result_correct">सही! स्ट्रीक: %1$d · %2$s</string>
+    <string name="qotd_result_wrong">उत्तर %1$s था · %2$s</string>
+    <string name="qotd_open_app">BandKey खोलें</string>
+
+    <!-- AI Tutor Sheet -->
+    <string name="ai_tutor_title">जेमिनी 2.5 आरएफ अवधारणा ट्यूटर</string>
+    <string name="ai_tutor_live_badge">लाइव जेमिनी 2.5 फ्लैश</string>
+    <string name="ai_tutor_offline_badge">ऑफ़लाइन फील्ड ब्रीफ</string>
+    <string name="ai_tutor_analogy_label">फील्ड सादृश्य</string>
+    <string name="ai_tutor_math_label">चरण-दर-चरण RF गणित</string>
+    <string name="ai_tutor_takeaway_label">परीक्षा मुख्य निष्कर्ष</string>
+    <string name="ai_tutor_mnemonic_label">स्मृति हुक</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">BandKey प्रो वर्कबेंच</string>
+    <string name="pro_subtitle">जेमिनी 2.5 RF स्कीमैटिक ट्यूटर, PDF डायग्नोस्टिक पैकेट, कस्टम कमजोर-विषय ड्रिल और एन्क्रिप्टेड मल्टी-डिफ़ाइस क्लाउड सिंक अनलॉक करें।</string>
+    <string name="pro_feature_ai">जेमिनी 2.5 फ्लैश संरचित RF और स्कीमैटिक ट्यूटर</string>
+    <string name="pro_feature_pdf">मुद्रण योग्य PDF डायग्नोस्टिक पैकेट और डाइपोल बिल्ड-शीट</string>
+    <string name="pro_feature_sync">मल्टी-डिफ़ाइस क्लाउड सिंक (ऑथ + क्लाउड फ़ायरस्टोर)</string>
+    <string name="pro_feature_drills">कस्टम कमजोर-विषय ड्रिल जनरेटर और फील्ड-किट प्रीसेट</string>
+    <string name="pro_plan_monthly">मासिक · $3.99/mo</string>
+    <string name="pro_plan_yearly">वार्षिक · $24.99/yr</string>
+    <string name="pro_plan_best_value">सर्वश्रेष्ठ मूल्य</string>
+    <string name="pro_plan_lifetime">आजीवन · $44.99</string>
+    <string name="pro_restore_purchases">खरीद पुनर्स्थापित करें</string>
+    <string name="pro_active_status">BandKey प्रो सक्रिय</string>
+    <string name="pro_pending_status">प्ले स्टोर पुष्टिकरण लंबित…</string>
+    <string name="pro_billing_unavailable">प्ले बिलिंग ऑफ़लाइन अनुपलब्ध है। परीक्षण के लिए नीचे पूर्वावलोकन मोड का उपयोग करें।</string>
+
+    <!-- Settings & Cloud Sync Sheet -->
+    <string name="settings_title">फील्ड कंसोल सेटिंग्स</string>
+    <string name="settings_appearance_section">दिखावट और पहुंच</string>
+    <string name="settings_theme_system">सिस्टम थीम</string>
+    <string name="settings_theme_light">लाइट (फील्ड पेपर)</string>
+    <string name="settings_theme_dark">डार्क (बेंच चेसिस)</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_daily_qotd">दैनिक प्रश्न-ऑफ-द-डे सूचना</string>
+    <string name="settings_cloud_section">वैकल्पिक क्लाउड सिंक</string>
+    <string name="settings_cloud_desc">डिफ़ाइस के बीच परीक्षा प्रगति और एंटीना निर्माण को सिंक करने के लिए Google के साथ वैकल्पिक रूप से साइन इन करें।</string>
+    <string name="settings_google_signin">Google के साथ साइन इन करें</string>
+    <string name="settings_signout">साइन आउट</string>
+    <string name="settings_sync_now">अभी सिंक करें</string>
+    <string name="settings_sync_signed_in">%1$s के रूप में साइन इन हैं</string>
+    <string name="settings_sync_offline_mode">ऑफ़लाइन स्थानीय मोड (शून्य जबरन लॉगिन)</string>
+    <string name="settings_sync_status_ok">क्लाउड सिंक पूर्ण</string>
+    <string name="settings_pro_preview_title">परीक्षण / डिबग प्रो पूर्वावलोकन</string>
+    <string name="settings_pro_preview_desc">प्ले बिलिंग के बिना AI ट्यूटर, PDF निर्यात और कमजोर-विषय ड्रिल का परीक्षण करने के लिए स्थानीय रूप से प्रो टियर टॉगल करें।</string>
+    <string name="settings_upgrade_pro">BandKey प्रो में अपग्रेड करें</string>
+</resources>
