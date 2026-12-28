@@ -27,7 +27,10 @@ object QuestionPoolEngine {
             DrillMode.SCHEMATIC_ONLY -> poolByClass.filter { it.schematic != null }
             DrillMode.WEAK_TOPICS -> {
                 val weakCodes = masteryList
-                    .filter { it.licenseClass == licenseClass && (it.leitnerBox <= 2 || it.accuracyPercent < PASS_THRESHOLD_PERCENT) }
+                    .filter {
+                        it.licenseClass == licenseClass &&
+                            (it.leitnerBox <= 2 || it.accuracyPercent < PASS_THRESHOLD_PERCENT)
+                    }
                     .map { it.subelementCode }
                     .toSet()
                 if (weakCodes.isEmpty()) emptyList() else poolByClass.filter { it.subelementCode in weakCodes }

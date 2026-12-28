@@ -66,8 +66,20 @@ fun DipoleGeometryCanvas(
                 val span = w * 0.38f
 
                 // Radiating dipole legs
-                drawLine(TacticalAmber, Offset(cx - span, topY), Offset(cx - 14f, topY), strokeWidth = 6f, cap = StrokeCap.Round)
-                drawLine(TacticalAmber, Offset(cx + 14f, topY), Offset(cx + span, topY), strokeWidth = 6f, cap = StrokeCap.Round)
+                drawLine(
+                    TacticalAmber,
+                    Offset(cx - span, topY),
+                    Offset(cx - 14f, topY),
+                    strokeWidth = 6f,
+                    cap = StrokeCap.Round,
+                )
+                drawLine(
+                    TacticalAmber,
+                    Offset(cx + 14f, topY),
+                    Offset(cx + span, topY),
+                    strokeWidth = 6f,
+                    cap = StrokeCap.Round,
+                )
 
                 // Current distribution standing wave envelope along dipole
                 val wavePath = Path().apply {
@@ -104,10 +116,34 @@ fun DipoleGeometryCanvas(
                 drawCircle(TacticalAmber, radius = 6f, center = Offset(cx, tipY))
 
                 // Sloping counterpoise radials
-                drawLine(TacticalCobalt, Offset(cx, baseY), Offset(cx - w * 0.28f, h * 0.88f), strokeWidth = 3.5f, cap = StrokeCap.Round)
-                drawLine(TacticalCobalt, Offset(cx, baseY), Offset(cx + w * 0.28f, h * 0.88f), strokeWidth = 3.5f, cap = StrokeCap.Round)
-                drawLine(TacticalCobalt, Offset(cx, baseY), Offset(cx - w * 0.14f, h * 0.92f), strokeWidth = 2.5f, cap = StrokeCap.Round)
-                drawLine(TacticalCobalt, Offset(cx, baseY), Offset(cx + w * 0.14f, h * 0.92f), strokeWidth = 2.5f, cap = StrokeCap.Round)
+                drawLine(
+                    TacticalCobalt,
+                    Offset(cx, baseY),
+                    Offset(cx - w * 0.28f, h * 0.88f),
+                    strokeWidth = 3.5f,
+                    cap = StrokeCap.Round,
+                )
+                drawLine(
+                    TacticalCobalt,
+                    Offset(cx, baseY),
+                    Offset(cx + w * 0.28f, h * 0.88f),
+                    strokeWidth = 3.5f,
+                    cap = StrokeCap.Round,
+                )
+                drawLine(
+                    TacticalCobalt,
+                    Offset(cx, baseY),
+                    Offset(cx - w * 0.14f, h * 0.92f),
+                    strokeWidth = 2.5f,
+                    cap = StrokeCap.Round,
+                )
+                drawLine(
+                    TacticalCobalt,
+                    Offset(cx, baseY),
+                    Offset(cx + w * 0.14f, h * 0.92f),
+                    strokeWidth = 2.5f,
+                    cap = StrokeCap.Round,
+                )
 
                 drawCircle(traceColor, radius = 7f, center = Offset(cx, baseY))
                 drawCoaxSwrEnvelope(cx, baseY + 6f, h * 0.96f, reflection, Color(0xFFD97706))

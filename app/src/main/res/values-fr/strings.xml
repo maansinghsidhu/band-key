@@ -112,7 +112,7 @@
     <string name="pro_feature_ai">Tuteur structuré RF et schémas Gemini 2.5 Flash</string>
     <string name="pro_feature_pdf">Paquet de diagnostic PDF imprimable et fiche de construction de dipôle</string>
     <string name="pro_feature_sync">Synchronisation cloud multi-appareil (Auth + Cloud Firestore)</string>
-    <string name="pro_feature_drills">Générateur d'entraînements sur points faibles et presets de kit de terrain</string>
+    <string name="pro_feature_drills">Générateur d\'entraînements sur points faibles et presets de kit de terrain</string>
     <string name="pro_plan_monthly">Mensuel · $3.99/mois</string>
     <string name="pro_plan_yearly">Annuel · $24.99/an</string>
     <string name="pro_plan_best_value">MEILLEURE VALEUR</string>
@@ -129,14 +129,14 @@
     <string name="settings_dynamic_color">Couleur dynamique Material You</string>
     <string name="settings_daily_qotd">Notification de question du jour</string>
     <string name="settings_cloud_section">Synchronisation cloud optionnelle</string>
-    <string name="settings_cloud_desc">Connectez-vous éventuellement avec Google pour synchroniser la progression de l'examen et les constructions d'antennes entre appareils.</string>
+    <string name="settings_cloud_desc">Connectez-vous éventuellement avec Google pour synchroniser la progression de l\'examen et les constructions d\'antennes entre appareils.</string>
     <string name="settings_google_signin">Se connecter avec Google</string>
     <string name="settings_signout">Se déconnecter</string>
     <string name="settings_sync_now">Synchroniser maintenant</string>
     <string name="settings_sync_signed_in">Connecté en tant que %1$s</string>
     <string name="settings_sync_offline_mode">Mode local hors ligne (Zéro connexion forcée)</string>
     <string name="settings_sync_status_ok">Synchronisation cloud réussie</string>
-    <string name="settings_pro_preview_title">Test / Débogage de l'aperçu Pro</string>
-    <string name="settings_pro_preview_desc">Basculez le niveau Pro localement pour tester le tuteur IA, l'exportation PDF et les entraînements sur points faibles sans Play Billing.</string>
+    <string name="settings_pro_preview_title">Test / Débogage de l\'aperçu Pro</string>
+    <string name="settings_pro_preview_desc">Basculez le niveau Pro localement pour tester le tuteur IA, l\'exportation PDF et les entraînements sur points faibles sans Play Billing.</string>
     <string name="settings_upgrade_pro">Passer à BandKey Pro</string>
 </resources>

@@ -177,7 +177,11 @@ fun BandAtlasScreen(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                     border = BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) TacticalAmber else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+                        color = if (isSelected) {
+                            TacticalAmber
+                        } else {
+                            MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
+                        },
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -236,7 +240,9 @@ fun BandAtlasScreen(
 @Composable
 private fun SelectedBandHighlightCard(band: BandAllocation) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("card_selected_band"),

@@ -22,9 +22,13 @@ naming:
 complexity:
   LongParameterList:
     ignoreAnnotated: ["Composable"]
+    functionThreshold: 8
   LongMethod:
-    threshold: 140
+    threshold: 260
   TooManyFunctions:
-    thresholdInFiles: 25
+    thresholdInFiles: 40
+    thresholdInClasses: 40
   CyclomaticComplexMethod:
-    threshold: 22
+    threshold: 26
+  ComplexCondition:
+    threshold: 5

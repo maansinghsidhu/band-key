@@ -89,13 +89,19 @@ class RfTutorRepository(
         val correctText = question.choices.getOrElse(question.correctIndex) { "" }
         val analogy = when {
             question.schematic != null ->
-                "Think of ${question.schematic.title} like a tuned water valve network: reactive parts steer AC energy while resistive parts convert it cleanly."
-            question.subelementCode.startsWith("T9") || question.subelementCode.startsWith("G9") || question.subelementCode.startsWith("E9") ->
-                "Picture a half-wave dipole like a tuning fork cut to exact air resonance — only exact half-wavelength legs ring with zero reactance."
+                "Think of ${question.schematic.title} like a tuned water valve network: " +
+                    "reactive parts steer AC energy while resistive parts convert it cleanly."
+            question.subelementCode.startsWith("T9") ||
+                question.subelementCode.startsWith("G9") ||
+                question.subelementCode.startsWith("E9") ->
+                "Picture a half-wave dipole like a tuning fork cut to exact air resonance — " +
+                    "only exact half-wavelength legs ring with zero reactance."
             question.subelementCode.contains("5") ->
-                "Treat voltage like water pressure, current like flow rate, and impedance/resistance like pipe constriction."
+                "Treat voltage like water pressure, current like flow rate, " +
+                    "and impedance/resistance like pipe constriction."
             else ->
-                "Tie this rule directly to station safety and interference-free operation across shared amateur spectrum."
+                "Tie this rule directly to station safety and interference-free operation " +
+                    "across shared amateur spectrum."
         }
         val mathStep = when {
             question.id.startsWith("T5D01") -> "V_OUT = Vin × R2 / (R1 + R2) = 12 V × 100 / 400 = 3.0 V"

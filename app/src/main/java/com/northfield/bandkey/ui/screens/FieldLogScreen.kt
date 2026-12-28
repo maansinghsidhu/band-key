@@ -180,8 +180,13 @@ fun FieldLogScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
+                            val badgeText = stringResource(
+                                R.string.exam_subelement_badge,
+                                stat.subelementCode,
+                                stat.leitnerBox,
+                            )
                             Text(
-                                text = stringResource(R.string.exam_subelement_badge, stat.subelementCode, stat.leitnerBox),
+                                text = badgeText,
                                 style = MaterialTheme.typography.labelLarge,
                             )
                             Text(
@@ -217,8 +222,10 @@ fun FieldLogScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
+                        val scoreSummary = "${attempt.licenseClass} · " +
+                            "${attempt.correctCount}/${attempt.totalQuestions} (${attempt.scorePercent}%)"
                         Text(
-                            text = "${attempt.licenseClass} · ${attempt.correctCount}/${attempt.totalQuestions} (${attempt.scorePercent}%)",
+                            text = scoreSummary,
                             style = MaterialTheme.typography.titleSmall,
                         )
                         Text(

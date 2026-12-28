@@ -26,6 +26,16 @@ import com.northfield.bandkey.domain.SchematicSpec
 import com.northfield.bandkey.ui.theme.TacticalAmber
 import com.northfield.bandkey.ui.theme.TacticalCobalt
 
+private data class CanvasPalette(
+    val w: Float,
+    val h: Float,
+    val trace: Color,
+    val amber: Color,
+    val cobalt: Color,
+    val hi: Int,
+    val stroke: Stroke,
+)
+
 @Composable
 fun SchematicDiagramCanvas(
     spec: SchematicSpec,
@@ -34,8 +44,7 @@ fun SchematicDiagramCanvas(
 ) {
     val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.16f)
     val traceColor = MaterialTheme.colorScheme.onSurface
-    val accentPrimary = TacticalAmber
-    val accentSecondary = TacticalCobalt
+    val borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
 
     Canvas(
         modifier = modifier
@@ -43,24 +52,30 @@ fun SchematicDiagramCanvas(
             .height(172.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
+            .border(1.dp, borderColor, RoundedCornerShape(14.dp))
             .semantics { contentDescription = spec.title },
     ) {
         drawOscilloscopeGrid(gridColor)
 
-        val w = size.width
-        val h = size.height
-        val stroke = Stroke(width = 3.5f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val palette = CanvasPalette(
+            w = size.width,
+            h = size.height,
+            trace = traceColor,
+            amber = TacticalAmber,
+            cobalt = TacticalCobalt,
+            hi = highlightedNodeIndex,
+            stroke = Stroke(width = 3.5f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+        )
 
         when (spec.kind) {
-            SchematicKind.SERIES_RLC_FILTER -> drawSeriesRlc(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
-            SchematicKind.NPN_COMMON_EMITTER -> drawCommonEmitter(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
-            SchematicKind.PI_MATCH_NETWORK -> drawPiMatch(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
-            SchematicKind.HALF_WAVE_DIPOLE_BALUN -> drawDipoleBalun(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
-            SchematicKind.DIODE_BRIDGE_RECTIFIER -> drawDiodeBridge(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
-            SchematicKind.RESISTIVE_VOLTAGE_DIVIDER -> drawVoltageDivider(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
-            SchematicKind.LOW_PASS_LC_FILTER -> drawLowPassFilter(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
-            SchematicKind.SWR_DIRECTIONAL_COUPLER -> drawSwrCoupler(w, h, traceColor, accentPrimary, accentSecondary, highlightedNodeIndex, stroke)
+            SchematicKind.SERIES_RLC_FILTER -> drawSeriesRlc(palette)
+            SchematicKind.NPN_COMMON_EMITTER -> drawCommonEmitter(palette)
+            SchematicKind.PI_MATCH_NETWORK -> drawPiMatch(palette)
+            SchematicKind.HALF_WAVE_DIPOLE_BALUN -> drawDipoleBalun(palette)
+            SchematicKind.DIODE_BRIDGE_RECTIFIER -> drawDiodeBridge(palette)
+            SchematicKind.RESISTIVE_VOLTAGE_DIVIDER -> drawVoltageDivider(palette)
+            SchematicKind.LOW_PASS_LC_FILTER -> drawLowPassFilter(palette)
+            SchematicKind.SWR_DIRECTIONAL_COUPLER -> drawSwrCoupler(palette)
         }
     }
 }
@@ -111,8 +126,10 @@ private fun DrawScope.drawInductorHorizontal(start: Offset, length: Float, color
 
 private fun DrawScope.drawCapacitorHorizontal(center: Offset, gap: Float, color: Color, stroke: Stroke) {
     val halfGap = gap / 2f
-    drawLine(color, Offset(center.x - halfGap, center.y - 16f), Offset(center.x - halfGap, center.y + 16f), strokeWidth = stroke.width)
-    drawLine(color, Offset(center.x + halfGap, center.y - 16f), Offset(center.x + halfGap, center.y + 16f), strokeWidth = stroke.width)
+    val leftX = center.x - halfGap
+    val rightX = center.x + halfGap
+    drawLine(color, Offset(leftX, center.y - 16f), Offset(leftX, center.y + 16f), strokeWidth = stroke.width)
+    drawLine(color, Offset(rightX, center.y - 16f), Offset(rightX, center.y + 16f), strokeWidth = stroke.width)
 }
 
 private fun DrawScope.drawGround(top: Offset, color: Color, strokeWidth: Float) {
@@ -122,119 +139,90 @@ private fun DrawScope.drawGround(top: Offset, color: Color, strokeWidth: Float) 
     drawLine(color, Offset(top.x - 4f, top.y + 24f), Offset(top.x + 4f, top.y + 24f), strokeWidth)
 }
 
-private fun DrawScope.drawSeriesRlc(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val topY = h * 0.34f
-    val botY = h * 0.74f
-    val x0 = w * 0.14f
-    val xEnd = w * 0.86f
-    drawCircle(cobalt, radius = 16f, center = Offset(x0, (topY + botY) / 2f), style = stroke)
-    drawLine(trace, Offset(x0, (topY + botY) / 2f - 16f), Offset(x0, topY), stroke.width)
-    drawLine(trace, Offset(x0, (topY + botY) / 2f + 16f), Offset(x0, botY), stroke.width)
-    drawLine(trace, Offset(x0, topY), Offset(w * 0.24f, topY), stroke.width)
-    drawResistorHorizontal(Offset(w * 0.24f, topY), w * 0.14f, if (hi == 0) amber else trace, stroke)
-    drawLine(trace, Offset(w * 0.38f, topY), Offset(w * 0.45f, topY), stroke.width)
-    drawInductorHorizontal(Offset(w * 0.45f, topY), w * 0.17f, if (hi == 1) amber else cobalt, stroke)
-    drawLine(trace, Offset(w * 0.62f, topY), Offset(w * 0.72f, topY), stroke.width)
-    drawCapacitorHorizontal(Offset(w * 0.74f, topY), 10f, if (hi == 2) amber else trace, stroke)
-    drawLine(trace, Offset(w * 0.74f + 5f, topY), Offset(xEnd, topY), stroke.width)
-    drawLine(trace, Offset(xEnd, topY), Offset(xEnd, botY), stroke.width)
-    drawLine(trace, Offset(x0, botY), Offset(xEnd, botY), stroke.width)
+private fun DrawScope.drawSeriesRlc(p: CanvasPalette) {
+    val topY = p.h * 0.34f
+    val botY = p.h * 0.74f
+    val x0 = p.w * 0.14f
+    val xEnd = p.w * 0.86f
+    val midY = (topY + botY) / 2f
+    drawCircle(p.cobalt, radius = 16f, center = Offset(x0, midY), style = p.stroke)
+    drawLine(p.trace, Offset(x0, midY - 16f), Offset(x0, topY), p.stroke.width)
+    drawLine(p.trace, Offset(x0, midY + 16f), Offset(x0, botY), p.stroke.width)
+    drawLine(p.trace, Offset(x0, topY), Offset(p.w * 0.24f, topY), p.stroke.width)
+    drawResistorHorizontal(Offset(p.w * 0.24f, topY), p.w * 0.14f, if (p.hi == 0) p.amber else p.trace, p.stroke)
+    drawLine(p.trace, Offset(p.w * 0.38f, topY), Offset(p.w * 0.45f, topY), p.stroke.width)
+    drawInductorHorizontal(Offset(p.w * 0.45f, topY), p.w * 0.17f, if (p.hi == 1) p.amber else p.cobalt, p.stroke)
+    drawLine(p.trace, Offset(p.w * 0.62f, topY), Offset(p.w * 0.72f, topY), p.stroke.width)
+    drawCapacitorHorizontal(Offset(p.w * 0.74f, topY), 10f, if (p.hi == 2) p.amber else p.trace, p.stroke)
+    drawLine(p.trace, Offset(p.w * 0.74f + 5f, topY), Offset(xEnd, topY), p.stroke.width)
+    drawLine(p.trace, Offset(xEnd, topY), Offset(xEnd, botY), p.stroke.width)
+    drawLine(p.trace, Offset(x0, botY), Offset(xEnd, botY), p.stroke.width)
 }
 
-private fun DrawScope.drawCommonEmitter(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val cx = w * 0.52f
-    val cy = h * 0.50f
-    drawCircle(if (hi == 0) amber else cobalt, radius = 24f, center = Offset(cx, cy), style = stroke)
-    drawLine(trace, Offset(cx - 8f, cy - 12f), Offset(cx - 8f, cy + 12f), stroke.width + 1f)
-    drawLine(trace, Offset(w * 0.16f, cy), Offset(cx - 8f, cy), stroke.width)
-    drawLine(trace, Offset(cx - 8f, cy - 6f), Offset(cx + 12f, cy - 22f), stroke.width)
-    drawLine(trace, Offset(cx - 8f, cy + 6f), Offset(cx + 12f, cy + 22f), stroke.width)
-    drawLine(trace, Offset(cx + 12f, cy - 22f), Offset(cx + 12f, h * 0.16f), stroke.width)
-    drawLine(trace, Offset(cx + 12f, cy + 22f), Offset(cx + 12f, h * 0.74f), stroke.width)
-    drawGround(Offset(cx + 12f, h * 0.74f), trace, stroke.width)
-    val rbColor = if (hi == 1) amber else trace
-    drawResistorHorizontal(Offset(w * 0.16f, h * 0.28f), w * 0.14f, rbColor, stroke)
-    drawLine(rbColor, Offset(w * 0.30f, h * 0.28f), Offset(w * 0.30f, cy), stroke.width)
-    val ceColor = if (hi == 2) amber else cobalt
-    drawCapacitorHorizontal(Offset(cx + 48f, cy + 14f), 10f, ceColor, stroke)
-    drawLine(ceColor, Offset(cx + 12f, cy + 22f), Offset(cx + 43f, cy + 14f), stroke.width)
-    drawGround(Offset(cx + 53f, cy + 24f), ceColor, stroke.width)
+private fun DrawScope.drawCommonEmitter(p: CanvasPalette) {
+    val cx = p.w * 0.52f
+    val cy = p.h * 0.50f
+    drawCircle(if (p.hi == 0) p.amber else p.cobalt, radius = 24f, center = Offset(cx, cy), style = p.stroke)
+    drawLine(p.trace, Offset(cx - 8f, cy - 12f), Offset(cx - 8f, cy + 12f), p.stroke.width + 1f)
+    drawLine(p.trace, Offset(p.w * 0.16f, cy), Offset(cx - 8f, cy), p.stroke.width)
+    drawLine(p.trace, Offset(cx - 8f, cy - 6f), Offset(cx + 12f, cy - 22f), p.stroke.width)
+    drawLine(p.trace, Offset(cx - 8f, cy + 6f), Offset(cx + 12f, cy + 22f), p.stroke.width)
+    drawLine(p.trace, Offset(cx + 12f, cy - 22f), Offset(cx + 12f, p.h * 0.16f), p.stroke.width)
+    drawLine(p.trace, Offset(cx + 12f, cy + 22f), Offset(cx + 12f, p.h * 0.74f), p.stroke.width)
+    drawGround(Offset(cx + 12f, p.h * 0.74f), p.trace, p.stroke.width)
+    val rbColor = if (p.hi == 1) p.amber else p.trace
+    drawResistorHorizontal(Offset(p.w * 0.16f, p.h * 0.28f), p.w * 0.14f, rbColor, p.stroke)
+    drawLine(rbColor, Offset(p.w * 0.30f, p.h * 0.28f), Offset(p.w * 0.30f, cy), p.stroke.width)
+    val ceColor = if (p.hi == 2) p.amber else p.cobalt
+    drawCapacitorHorizontal(Offset(cx + 48f, cy + 14f), 10f, ceColor, p.stroke)
+    drawLine(ceColor, Offset(cx + 12f, cy + 22f), Offset(cx + 43f, cy + 14f), p.stroke.width)
+    drawGround(Offset(cx + 53f, cy + 24f), ceColor, p.stroke.width)
 }
 
-private fun DrawScope.drawPiMatch(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val topY = h * 0.32f
-    val botY = h * 0.76f
-    drawLine(trace, Offset(w * 0.12f, topY), Offset(w * 0.40f, topY), stroke.width)
-    drawInductorHorizontal(Offset(w * 0.40f, topY), w * 0.22f, if (hi == 1) amber else cobalt, stroke)
-    drawLine(trace, Offset(w * 0.62f, topY), Offset(w * 0.88f, topY), stroke.width)
-    drawLine(trace, Offset(w * 0.12f, botY), Offset(w * 0.88f, botY), stroke.width)
+private fun DrawScope.drawPiMatch(p: CanvasPalette) {
+    val topY = p.h * 0.32f
+    val botY = p.h * 0.76f
+    drawLine(p.trace, Offset(p.w * 0.12f, topY), Offset(p.w * 0.40f, topY), p.stroke.width)
+    drawInductorHorizontal(Offset(p.w * 0.40f, topY), p.w * 0.22f, if (p.hi == 1) p.amber else p.cobalt, p.stroke)
+    drawLine(p.trace, Offset(p.w * 0.62f, topY), Offset(p.w * 0.88f, topY), p.stroke.width)
+    drawLine(p.trace, Offset(p.w * 0.12f, botY), Offset(p.w * 0.88f, botY), p.stroke.width)
 
-    val c1Color = if (hi == 0) amber else trace
-    val c2Color = if (hi == 2) amber else trace
-    listOf(w * 0.30f to c1Color, w * 0.72f to c2Color).forEach { (cx, col) ->
-        drawLine(col, Offset(cx, topY), Offset(cx, h * 0.48f), stroke.width)
-        drawLine(col, Offset(cx - 14f, h * 0.48f), Offset(cx + 14f, h * 0.48f), stroke.width)
-        drawLine(col, Offset(cx - 14f, h * 0.58f), Offset(cx + 14f, h * 0.58f), stroke.width)
-        drawLine(col, Offset(cx, h * 0.58f), Offset(cx, botY), stroke.width)
+    val c1Color = if (p.hi == 0) p.amber else p.trace
+    val c2Color = if (p.hi == 2) p.amber else p.trace
+    listOf(p.w * 0.30f to c1Color, p.w * 0.72f to c2Color).forEach { (cx, col) ->
+        drawLine(col, Offset(cx, topY), Offset(cx, p.h * 0.48f), p.stroke.width)
+        drawLine(col, Offset(cx - 14f, p.h * 0.48f), Offset(cx + 14f, p.h * 0.48f), p.stroke.width)
+        drawLine(col, Offset(cx - 14f, p.h * 0.58f), Offset(cx + 14f, p.h * 0.58f), p.stroke.width)
+        drawLine(col, Offset(cx, p.h * 0.58f), Offset(cx, botY), p.stroke.width)
     }
 }
 
-private fun DrawScope.drawDipoleBalun(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val topY = h * 0.30f
-    val cx = w * 0.50f
-    drawLine(if (hi == 1) amber else cobalt, Offset(w * 0.12f, topY), Offset(cx - 18f, topY), stroke.width + 1.5f)
-    drawLine(if (hi == 2) amber else cobalt, Offset(cx + 18f, topY), Offset(w * 0.88f, topY), stroke.width + 1.5f)
-    drawCircle(if (hi == 0) amber else trace, radius = 16f, center = Offset(cx, topY + 18f), style = stroke)
-    drawLine(trace, Offset(cx, topY + 34f), Offset(cx, h * 0.84f), stroke.width)
-    drawCircle(amber, radius = 4f, center = Offset(cx - 18f, topY))
-    drawCircle(amber, radius = 4f, center = Offset(cx + 18f, topY))
+private fun DrawScope.drawDipoleBalun(p: CanvasPalette) {
+    val topY = p.h * 0.30f
+    val cx = p.w * 0.50f
+    drawLine(
+        if (p.hi == 1) p.amber else p.cobalt,
+        Offset(p.w * 0.12f, topY),
+        Offset(cx - 18f, topY),
+        p.stroke.width + 1.5f,
+    )
+    drawLine(
+        if (p.hi == 2) p.amber else p.cobalt,
+        Offset(cx + 18f, topY),
+        Offset(p.w * 0.88f, topY),
+        p.stroke.width + 1.5f,
+    )
+    drawCircle(if (p.hi == 0) p.amber else p.trace, radius = 16f, center = Offset(cx, topY + 18f), style = p.stroke)
+    drawLine(p.trace, Offset(cx, topY + 34f), Offset(cx, p.h * 0.84f), p.stroke.width)
+    drawCircle(p.amber, radius = 4f, center = Offset(cx - 18f, topY))
+    drawCircle(p.amber, radius = 4f, center = Offset(cx + 18f, topY))
 }
 
-private fun DrawScope.drawDiodeBridge(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val cx = w * 0.38f
-    val cy = h * 0.50f
+private fun DrawScope.drawDiodeBridge(p: CanvasPalette) {
+    val cx = p.w * 0.38f
+    val cy = p.h * 0.50f
     val d = 34f
-    val bridgeColor = if (hi == 0) amber else cobalt
+    val bridgeColor = if (p.hi == 0) p.amber else p.cobalt
     val path = Path().apply {
         moveTo(cx, cy - d)
         lineTo(cx + d, cy)
@@ -242,76 +230,62 @@ private fun DrawScope.drawDiodeBridge(
         lineTo(cx - d, cy)
         close()
     }
-    drawPath(path, color = bridgeColor, style = stroke)
-    drawLine(trace, Offset(w * 0.14f, cy), Offset(cx - d, cy), stroke.width)
-    drawLine(trace, Offset(cx + d, cy), Offset(w * 0.84f, cy), stroke.width)
+    drawPath(path, color = bridgeColor, style = p.stroke)
+    drawLine(p.trace, Offset(p.w * 0.14f, cy), Offset(cx - d, cy), p.stroke.width)
+    drawLine(p.trace, Offset(cx + d, cy), Offset(p.w * 0.84f, cy), p.stroke.width)
 
-    val capX = w * 0.62f
-    val capColor = if (hi == 1) amber else trace
-    drawLine(capColor, Offset(capX, cy), Offset(capX, cy + 16f), stroke.width)
-    drawLine(capColor, Offset(capX - 12f, cy + 16f), Offset(capX + 12f, cy + 16f), stroke.width)
-    drawLine(capColor, Offset(capX - 12f, cy + 26f), Offset(capX + 12f, cy + 26f), stroke.width)
-    drawGround(Offset(capX, cy + 26f), capColor, stroke.width)
+    val capX = p.w * 0.62f
+    val capColor = if (p.hi == 1) p.amber else p.trace
+    drawLine(capColor, Offset(capX, cy), Offset(capX, cy + 16f), p.stroke.width)
+    drawLine(capColor, Offset(capX - 12f, cy + 16f), Offset(capX + 12f, cy + 16f), p.stroke.width)
+    drawLine(capColor, Offset(capX - 12f, cy + 26f), Offset(capX + 12f, cy + 26f), p.stroke.width)
+    drawGround(Offset(capX, cy + 26f), capColor, p.stroke.width)
 
-    drawResistorHorizontal(Offset(w * 0.70f, cy), w * 0.12f, if (hi == 2) amber else trace, stroke)
+    drawResistorHorizontal(Offset(p.w * 0.70f, cy), p.w * 0.12f, if (p.hi == 2) p.amber else p.trace, p.stroke)
 }
 
-private fun DrawScope.drawVoltageDivider(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val x = w * 0.42f
-    drawLine(trace, Offset(w * 0.16f, h * 0.24f), Offset(x, h * 0.24f), stroke.width)
-    drawLine(if (hi == 0) amber else cobalt, Offset(x, h * 0.24f), Offset(x, h * 0.46f), stroke.width + 1f)
-    drawCircle(if (hi == 2) amber else cobalt, radius = 6f, center = Offset(x, h * 0.50f))
-    drawLine(trace, Offset(x, h * 0.50f), Offset(w * 0.78f, h * 0.50f), stroke.width)
-    drawLine(if (hi == 1) amber else trace, Offset(x, h * 0.54f), Offset(x, h * 0.76f), stroke.width + 1f)
-    drawGround(Offset(x, h * 0.76f), trace, stroke.width)
+private fun DrawScope.drawVoltageDivider(p: CanvasPalette) {
+    val x = p.w * 0.42f
+    drawLine(p.trace, Offset(p.w * 0.16f, p.h * 0.24f), Offset(x, p.h * 0.24f), p.stroke.width)
+    drawLine(if (p.hi == 0) p.amber else p.cobalt, Offset(x, p.h * 0.24f), Offset(x, p.h * 0.46f), p.stroke.width + 1f)
+    drawCircle(if (p.hi == 2) p.amber else p.cobalt, radius = 6f, center = Offset(x, p.h * 0.50f))
+    drawLine(p.trace, Offset(x, p.h * 0.50f), Offset(p.w * 0.78f, p.h * 0.50f), p.stroke.width)
+    drawLine(if (p.hi == 1) p.amber else p.trace, Offset(x, p.h * 0.54f), Offset(x, p.h * 0.76f), p.stroke.width + 1f)
+    drawGround(Offset(x, p.h * 0.76f), p.trace, p.stroke.width)
 }
 
-private fun DrawScope.drawLowPassFilter(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val topY = h * 0.32f
-    val botY = h * 0.76f
-    drawLine(trace, Offset(w * 0.14f, topY), Offset(w * 0.40f, topY), stroke.width)
-    drawInductorHorizontal(Offset(w * 0.40f, topY), w * 0.22f, if (hi == 0) amber else cobalt, stroke)
-    drawLine(trace, Offset(w * 0.62f, topY), Offset(w * 0.86f, topY), stroke.width)
-    drawLine(trace, Offset(w * 0.14f, botY), Offset(w * 0.86f, botY), stroke.width)
-    listOf(w * 0.30f to (hi == 1), w * 0.72f to (hi == 2)).forEach { (cx, active) ->
-        val c = if (active) amber else trace
-        drawLine(c, Offset(cx, topY), Offset(cx, h * 0.48f), stroke.width)
-        drawLine(c, Offset(cx - 12f, h * 0.48f), Offset(cx + 12f, h * 0.48f), stroke.width)
-        drawLine(c, Offset(cx - 12f, h * 0.58f), Offset(cx + 12f, h * 0.58f), stroke.width)
-        drawLine(c, Offset(cx, h * 0.58f), Offset(cx, botY), stroke.width)
+private fun DrawScope.drawLowPassFilter(p: CanvasPalette) {
+    val topY = p.h * 0.32f
+    val botY = p.h * 0.76f
+    drawLine(p.trace, Offset(p.w * 0.14f, topY), Offset(p.w * 0.40f, topY), p.stroke.width)
+    drawInductorHorizontal(Offset(p.w * 0.40f, topY), p.w * 0.22f, if (p.hi == 0) p.amber else p.cobalt, p.stroke)
+    drawLine(p.trace, Offset(p.w * 0.62f, topY), Offset(p.w * 0.86f, topY), p.stroke.width)
+    drawLine(p.trace, Offset(p.w * 0.14f, botY), Offset(p.w * 0.86f, botY), p.stroke.width)
+    listOf(p.w * 0.30f to (p.hi == 1), p.w * 0.72f to (p.hi == 2)).forEach { (cx, active) ->
+        val c = if (active) p.amber else p.trace
+        drawLine(c, Offset(cx, topY), Offset(cx, p.h * 0.48f), p.stroke.width)
+        drawLine(c, Offset(cx - 12f, p.h * 0.48f), Offset(cx + 12f, p.h * 0.48f), p.stroke.width)
+        drawLine(c, Offset(cx - 12f, p.h * 0.58f), Offset(cx + 12f, p.h * 0.58f), p.stroke.width)
+        drawLine(c, Offset(cx, p.h * 0.58f), Offset(cx, botY), p.stroke.width)
     }
 }
 
-private fun DrawScope.drawSwrCoupler(
-    w: Float,
-    h: Float,
-    trace: Color,
-    amber: Color,
-    cobalt: Color,
-    hi: Int,
-    stroke: Stroke,
-) {
-    val midY = h * 0.42f
-    drawLine(trace, Offset(w * 0.12f, midY), Offset(w * 0.88f, midY), stroke.width + 1f)
-    drawCircle(if (hi == 0) amber else cobalt, radius = 20f, center = Offset(w * 0.50f, midY), style = stroke)
-    drawLine(if (hi == 1) amber else trace, Offset(w * 0.34f, midY + 20f), Offset(w * 0.34f, h * 0.78f), stroke.width)
-    drawCircle(if (hi == 1) amber else cobalt, radius = 6f, center = Offset(w * 0.34f, h * 0.78f))
-    drawLine(if (hi == 2) amber else trace, Offset(w * 0.66f, midY + 20f), Offset(w * 0.66f, h * 0.78f), stroke.width)
-    drawCircle(if (hi == 2) amber else cobalt, radius = 6f, center = Offset(w * 0.66f, h * 0.78f))
+private fun DrawScope.drawSwrCoupler(p: CanvasPalette) {
+    val midY = p.h * 0.42f
+    drawLine(p.trace, Offset(p.w * 0.12f, midY), Offset(p.w * 0.88f, midY), p.stroke.width + 1f)
+    drawCircle(if (p.hi == 0) p.amber else p.cobalt, radius = 20f, center = Offset(p.w * 0.50f, midY), style = p.stroke)
+    drawLine(
+        if (p.hi == 1) p.amber else p.trace,
+        Offset(p.w * 0.34f, midY + 20f),
+        Offset(p.w * 0.34f, p.h * 0.78f),
+        p.stroke.width,
+    )
+    drawCircle(if (p.hi == 1) p.amber else p.cobalt, radius = 6f, center = Offset(p.w * 0.34f, p.h * 0.78f))
+    drawLine(
+        if (p.hi == 2) p.amber else p.trace,
+        Offset(p.w * 0.66f, midY + 20f),
+        Offset(p.w * 0.66f, p.h * 0.78f),
+        p.stroke.width,
+    )
+    drawCircle(if (p.hi == 2) p.amber else p.cobalt, radius = 6f, center = Offset(p.w * 0.66f, p.h * 0.78f))
 }

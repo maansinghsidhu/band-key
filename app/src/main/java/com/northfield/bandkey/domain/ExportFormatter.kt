@@ -80,7 +80,9 @@ object ExportFormatter {
         if (weak.isNotEmpty()) {
             sb.appendLine("Focus Subelements (<74%):")
             weak.forEach {
-                sb.appendLine(" - ${it.subelementCode} (${it.licenseClass.code}): ${it.accuracyPercent}% (Box ${it.leitnerBox})")
+                val line = " - ${it.subelementCode} (${it.licenseClass.code}): " +
+                    "${it.accuracyPercent}% (Box ${it.leitnerBox})"
+                sb.appendLine(line)
             }
         }
         return sb.toString().trim()
@@ -94,8 +96,8 @@ object ExportFormatter {
         }
         return runCatching {
             val decoded = json.decodeFromString<ExportBundle>(rawBytes.decodeToString())
-            if (decoded.attempts.size > MAX_IMPORT_RECORDS || decoded.builds.size > MAX_IMPORT_RECORDS) {
-                throw IllegalArgumentException("Backup exceeds 500-record safety cap")
+            require(decoded.attempts.size <= MAX_IMPORT_RECORDS && decoded.builds.size <= MAX_IMPORT_RECORDS) {
+                "Backup exceeds 500-record safety cap"
             }
             decoded
         }

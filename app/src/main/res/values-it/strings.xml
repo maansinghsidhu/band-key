@@ -45,7 +45,7 @@
     <string name="exam_session_passed" formatted="false">Soglia Superamento FCC Raggiunta (74%+)</string>
     <string name="exam_session_review_needed" formatted="false">Continua a esercitarti sui sottoelementi sotto il 74%</string>
     <string name="exam_empty_weak_title">Nessun Sottoelemento Debole</string>
-    <string name="exam_empty_weak_body">Rispondi prima alle domande nell'allenamento Leitner per identificare le aree di miglioramento.</string>
+    <string name="exam_empty_weak_body">Rispondi prima alle domande nell\'allenamento Leitner per identificare le aree di miglioramento.</string>
     <string name="exam_start_leitner_cta">Avvia Allenamento Leitner</string>
 
     <!-- Schematic Inspector Sheet -->
@@ -73,7 +73,7 @@
     <!-- Antenna Lab Screen -->
     <string name="antenna_header_title">Laboratorio Dipolo &amp; Linea</string>
     <string name="antenna_type_dipole">Dipolo a Mezza Onda</string>
-    <string name="antenna_type_vertical">Verticale a Quarto d'Onda</string>
+    <string name="antenna_type_vertical">Verticale a Quarto d\'Onda</string>
     <string name="antenna_freq_label">Frequenza di Risonanza (MHz)</string>
     <string name="antenna_feedline_ft_label">Lunghezza Linea (ft)</string>
     <string name="antenna_swr_label">SWR Obiettivo (1,0 – 10,0)</string>
@@ -83,11 +83,11 @@
     <string name="antenna_wavelength_m">Spazio Libero λ: %1$s m</string>
     <string name="antenna_coax_loss_db">Attenuazione Totale: %1$s dB</string>
     <string name="antenna_erp_percent">Potenza al Punto di Alimentazione: %1$s%%</string>
-    <string name="antenna_stub_ft">Stub Coassiale Quarto d'Onda: %1$s ft</string>
+    <string name="antenna_stub_ft">Stub Coassiale Quarto d\'Onda: %1$s ft</string>
     <string name="antenna_save_preset">Salva Preimpostazione</string>
     <string name="antenna_preset_name_hint">Etichetta (es. Dipolo POTA 20m)</string>
     <string name="antenna_saved_presets_title">Preset Kit da Campo Salvati</string>
-    <string name="antenna_presets_empty">Nessun preset di dipolo salvato. Sintonizza una frequenza sopra e salvala per l'uso sul campo.</string>
+    <string name="antenna_presets_empty">Nessun preset di dipolo salvato. Sintonizza una frequenza sopra e salvala per l\'uso sul campo.</string>
     <string name="antenna_invalid_input">Inserisci frequenza valida (1,8–450 MHz), lunghezza e SWR.</string>
 
     <!-- Field Log & Readiness Screen -->
@@ -151,7 +151,7 @@
     <string name="settings_dynamic_color">Colore Dinamico Material You</string>
     <string name="settings_daily_qotd">Notifica Domanda del Giorno</string>
     <string name="settings_cloud_section">Sincronizzazione Cloud Opzionale</string>
-    <string name="settings_cloud_desc">Accedi facoltativamente con Google per sincronizzare i progressi d'esame e le antenne tra dispositivi.</string>
+    <string name="settings_cloud_desc">Accedi facoltativamente con Google per sincronizzare i progressi d\'esame e le antenne tra dispositivi.</string>
     <string name="settings_google_signin">Accedi con Google</string>
     <string name="settings_signout">Esci</string>
     <string name="settings_sync_now">Sincronizza Ora</string>
@@ -159,6 +159,6 @@
     <string name="settings_sync_offline_mode">Modale Locale Offline (Nessun Login Forzato)</string>
     <string name="settings_sync_status_ok">Sincronizzazione cloud completata</string>
     <string name="settings_pro_preview_title">Test / Debug Anteprima Pro</string>
-    <string name="settings_pro_preview_desc">Attiva localmente il livello Pro per testare il Tutor AI, l'export PDF e i quiz mirati senza Play Billing.</string>
+    <string name="settings_pro_preview_desc">Attiva localmente il livello Pro per testare il Tutor AI, l\'export PDF e i quiz mirati senza Play Billing.</string>
     <string name="settings_upgrade_pro">Passa a BandKey Pro</string>
 </resources>
