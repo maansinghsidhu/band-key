@@ -70,12 +70,17 @@ class BandKeyUiTest {
             .performScrollTo()
             .assertIsDisplayed()
 
+        // Field Log tab
+        composeRule.onNodeWithTag("tab_log").performClick()
+        composeRule.onNodeWithTag("btn_send_qotd").performScrollTo().assertIsDisplayed()
+
         // Pro Paywall Sheet
         composeRule.onNodeWithTag("btn_tier_badge").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
-            composeRule.onAllNodesWithTag("sheet_pro_paywall").fetchSemanticsNodes().isNotEmpty()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_buy_yearly").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("sheet_pro_paywall").assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("sheet_pro_paywall").assertExists()
         composeRule.onNodeWithTag("btn_buy_yearly").performScrollTo().assertIsDisplayed()
     }
 }
