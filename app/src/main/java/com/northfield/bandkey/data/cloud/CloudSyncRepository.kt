@@ -1,5 +1,6 @@
 package com.northfield.bandkey.data.cloud
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import androidx.credentials.CredentialManager
@@ -55,11 +56,7 @@ class CloudSyncRepository(
             state.value = CloudAuthState(isFirebaseConfigured = false)
             return
         }
-        val auth = runCatching {
-            FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
-            }
-        }.getOrNull()
+        val auth = runCatching { tenantAuth() }.getOrNull()
         val user = auth?.currentUser
         state.value = CloudAuthState(
             isFirebaseConfigured = true,
@@ -69,6 +66,13 @@ class CloudSyncRepository(
         )
     }
 
+    private fun tenantAuth(): FirebaseAuth =
+        FirebaseAuth.getInstance().apply {
+            setTenantId(BuildConfig.FIREBASE_TENANT_ID)
+        }
+
+    // Resolves google-services generated ID dynamically so PR CI builds without google-services.json.
+    @SuppressLint("DiscouragedApi")
     suspend fun signInWithGoogle(activity: Activity): Result<String> {
         val apps = runCatching { FirebaseApp.getApps(appContext) }.getOrDefault(emptyList())
         if (apps.isEmpty()) {
@@ -100,9 +104,7 @@ class CloudSyncRepository(
             val googleIdTokenCredential = GoogleIdTokenCredential.createFrom(result.credential.data)
             val firebaseCredential = GoogleAuthProvider.getCredential(googleIdTokenCredential.idToken, null)
 
-            val auth = FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
-            }
+            val auth = tenantAuth()
             val authResult = auth.signInWithCredential(firebaseCredential).await()
             val user = authResult.user ?: error("Auth returned null user")
             refreshAuthSnapshot()
@@ -116,9 +118,7 @@ class CloudSyncRepository(
         runCatching {
             val apps = FirebaseApp.getApps(appContext)
             if (apps.isNotEmpty()) {
-                FirebaseAuth.getInstance().apply {
-                    tenantId = BuildConfig.FIREBASE_TENANT_ID
-                }.signOut()
+                tenantAuth().signOut()
             }
         }
         refreshAuthSnapshot()
@@ -129,9 +129,7 @@ class CloudSyncRepository(
         if (apps.isEmpty()) {
             return@withContext Result.failure(IllegalStateException("Offline mode"))
         }
-        val auth = FirebaseAuth.getInstance().apply {
-            tenantId = BuildConfig.FIREBASE_TENANT_ID
-        }
+        val auth = tenantAuth()
         val uid = auth.currentUser?.uid
             ?: return@withContext Result.failure(IllegalStateException("Sign in to sync"))
 
@@ -228,6 +226,7 @@ class CloudSyncRepository(
                 ).await()
 
             prefsRepo.setLastSyncEpochMs(System.currentTimeMillis())
+            Unit
         }.onFailure { err ->
             state.value = state.value.copy(lastError = err.message)
         }.also {

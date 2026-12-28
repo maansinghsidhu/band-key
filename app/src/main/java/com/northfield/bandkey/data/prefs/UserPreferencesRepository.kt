@@ -108,7 +108,9 @@ class UserPreferencesRepository(private val context: Context) {
         resultingStreak
     }
 
-    suspend fun setLastSyncEpochMs(epochMs: Long) = withContext(Dispatchers.IO) {
-        context.bandKeyDataStore.edit { it[Keys.lastSyncMs] = epochMs }
+    suspend fun setLastSyncEpochMs(epochMs: Long) {
+        withContext(Dispatchers.IO) {
+            context.bandKeyDataStore.edit { it[Keys.lastSyncMs] = epochMs }
+        }
     }
 }
